@@ -1,11 +1,7 @@
 name: Ibagué October corridor batch and route 37 preview
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/october_corridors.py
-      - tests/test_october_corridors.py
-      - .github/workflows/october-corridors.yml
+  # The standard build-preview workflow already runs corridor generation on push.
 permissions:
   contents: read
 jobs:

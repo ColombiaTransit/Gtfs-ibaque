@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from shapely.geometry import LineString
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from october_corridors import norm,matches,coverage,intersections,find_old_crossing,clustered_junctions,closest_junction_pairs,landmark_points
+from october_corridors import norm,matches,coverage,intersections,find_old_crossing,clustered_junctions,closest_junction_pairs,landmark_points,roundabout_junctions,metric,source_junction_evidence
 
 class CorridorTests(unittest.TestCase):
     def test_exact_street_names(self):
@@ -50,3 +50,12 @@ class CorridorTests(unittest.TestCase):
         data={"elements":[{"type":"node","lat":4.44,"lon":-75.2,"tags":{"name":"Jordán etapa 9","place":"neighbourhood"}},
                           {"type":"node","lat":4.45,"lon":-75.21,"tags":{"name":"Jordán etapa 9"}}]}
         self.assertEqual(len(landmark_points(data,r"jordan.*9")),1)
+
+    def test_roundabout_requires_both_named_roads(self):
+        coords=[(-75.2,4.44),(-75.2001,4.44),(-75.2001,4.4401),(-75.2,4.44)]
+        p=[metric(x) for x in coords]
+        w={"id":123,"tags":{"junction":"roundabout"},"geometry":[{"lon":x,"lat":y} for x,y in coords]}
+        roads={"avenida ambala":[(1,{},LineString([p[0],p[1]]))],"calle 69":[(2,{},LineString([p[1],p[2]]))]}
+        self.assertEqual(len(roundabout_junctions({"elements":[w]},roads)),1)
+        roads["calle 69"]=[(2,{},LineString([(p[0][0]+500,p[0][1]),(p[1][0]+500,p[1][1])]))]
+        self.assertEqual(roundabout_junctions({"elements":[w]},roads),[])
