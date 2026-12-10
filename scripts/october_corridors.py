@@ -315,15 +315,155 @@ def reviewed_splice(tables,pattern,line,lo,hi,middle,description):
                   "old_segment_m":round(hi-lo,1),"new_segment_m":round(middle.length,1)}
 
 
+def route2_roundabout_query():
+    # Tight window around Jordán IX, Calle 69 and the university corridor.
+    return '[out:json][timeout:60];way["highway"]["junction"~"roundabout|circular"](4.435,-75.215,4.459,-75.185);out body geom;'
+
+
+def roundabout_junctions(data,roads):
+    """Use actual roundabout nodes, not a guessed intersection centroid."""
+    ambala=union_road(roads,"avenida ambala")
+    calle69=union_road(roads,"calle 69")
+    if ambala.is_empty or calle69.is_empty:
+        return []
+    found=[]
+    for w in data["elements"]:
+        if w.get("tags",{}).get("junction") not in ("roundabout","circular"):
+            continue
+        coords=[metric((p["lon"],p["lat"])) for p in w.get("geometry",[])]
+        if len(coords)<2:
+            continue
+        ring=LineString(coords)
+        if max(ring.distance(ambala),ring.distance(calle69))>65:
+            continue
+        # The ring must be close to both named roads. Choose its actual node
+        # nearest Calle 69; GraphHopper still checks the approach and order.
+        idx=min(range(len(coords)),key=lambda i:Point(coords[i]).distance(calle69))
+        found.append(("roundabout:"+str(w["id"]),coords[idx]))
+    return found
+
+
+def source_junction_evidence(line,junctions):
+    return [{"id":str(n),"lon_lat":lonlat(p),"source_distance_m":round(line.distance(Point(p)),1),
+             "source_progress_m":round(line.project(Point(p)),1)} for n,p in junctions]
+
+
+def route40_candidate(tables,pattern,line,roads,data,other,gh):
+    """Try only the documented Ferrocarril-to-Quinta portion of route 40.
+
+    The opposing existing pattern provides a reconnection witness, not a
+    replacement shape. Calle 17 remains a separate unresolved correction.
+    """
+    qa=route40_diagnostic(pattern,line,roads,data)
+    old=union_road(roads,"avenida ferrocarril")
+    fifth=union_road(roads,"carrera 5")
+    landmarks=landmark_points(data,r"\bversalles\b")
+    if old.is_empty or fifth.is_empty or not landmarks:
+        return None,{**qa,"status":"blocked: named roads or Versalles witness missing"}
+    starts=clustered_junctions(intersections(roads,"calle 42","avenida ferrocarril"),line)
+    starts=[p for _,p in starts if line.distance(Point(p))<=35]
+    if len(starts)!=1:
+        return None,{**qa,"status":"blocked: no unique existing Calle 42/Ferrocarril traversal"}
+    old_progress=line.project(Point(starts[0]))
+    new=clustered_junctions(intersections(roads,"calle 42","carrera 5"),line)
+    new=[p for _,p in new if line.distance(Point(p))<=35 and abs(line.project(Point(p))-old_progress)<=400]
+    if len(new)!=1:
+        return None,{**qa,"status":"blocked: no unique nearby Calle 42/Quinta junction"}
+    new_progress=line.project(Point(new[0]))
+    # Determine which side of the junction leads to Versalles in original
+    # source order; both directions are independently routed.
+    lp=[line.project(Point(p)) for _,p in landmarks]
+    median=sorted(lp)[len(lp)//2]
+    direction=1 if median>old_progress else -1
+    if abs(median-old_progress)<100:
+        return None,{**qa,"status":"blocked: Versalles source order unclear"}
+    # Reconnect at an unchanged portion where the opposing source pattern
+    # agrees geographically, after passing the Versalles witness.
+    reconnections=[]
+    for step in range(0,701,25):
+        d=median+direction*step
+        if not 80<d<line.length-80 or abs(d-new_progress)<250:
+            continue
+        p=line.interpolate(d)
+        if p.distance(other)<=35 and min(p.distance(Point(w)) for _,w in landmarks)<=650:
+            reconnections.append(d)
+    if not reconnections:
+        return None,{**qa,"status":"blocked: no shared source reconnection beyond Versalles"}
+    # Require explicit continuation along Quinta toward Versalles. Candidate
+    # road nodes are actual OSM nodes on the named street, not POI centers.
+    nodes=[]
+    for _,ns,_ in roads.get("carrera 5",[]):
+        for _,p in ns.items():
+            near=min(Point(p).distance(Point(w)) for _,w in landmarks)
+            distance=Point(p).distance(Point(new[0]))
+            if near<=350 and 100<=distance<=1000:
+                nodes.append((near,p))
+    vias=[]
+    for _,p in sorted(nodes):
+        if all(Point(p).distance(Point(q))>90 for q in vias):
+            vias.append(p)
+        if len(vias)>=3:
+            break
+    qa["reconnection_count"]=len(reconnections)
+    qa["quinta_witnesses"]=len(vias)
+    if not vias:
+        return None,{**qa,"status":"blocked: no Quinta road witness toward Versalles"}
+    # The source anchor is upstream of the Quinta intersection, not the
+    # old Ferrocarril turn. Preserve unchanged source outside the splice.
+    upstream=new_progress-direction*80
+    downstream=reconnections[0]
+    lo,hi=sorted((upstream,downstream))
+    if lo<=0 or hi>=line.length:
+        return None,{**qa,"status":"blocked: splice approaches source terminal"}
+    original=substring(line,lo,hi)
+    old_fer=coverage(original,old)*original.length
+    if old_fer<40:
+        return None,{**qa,"status":"blocked: no meaningful Ferrocarril segment in source splice"}
+    valid=[]
+    rejections=[]
+    for v in vias:
+        order=[new[0],v] if direction==1 else [v,new[0]]
+        try:
+            mid=LineString([metric(p) for p in gh.route([lonlat(line.interpolate(lo).coords[0]),
+                *[lonlat(p) for p in order],lonlat(line.interpolate(hi).coords[0])])["coordinates"]])
+            pts=[Point(p) for p in order]
+            if any(mid.distance(p)>20 for p in pts) or mid.project(pts[0])>=mid.project(pts[1]):
+                raise ValueError("Quinta vias absent or out of order")
+            named=substring(mid,mid.project(pts[0]),mid.project(pts[1]))
+            if coverage(named,fifth)<0.80:
+                raise ValueError("candidate does not follow Quinta")
+            new_fer=coverage(mid,old)*mid.length
+            if new_fer>0.3*old_fer:
+                raise ValueError("candidate still follows too much Ferrocarril")
+            if mid.length>2.2*original.length:
+                raise ValueError("excessive detour")
+            patch,result=reviewed_splice(tables,pattern,line,lo,hi,mid,
+                "route 40 Calle 42/Ferrocarril to Quinta toward Versalles only; Calle 17 correction still pending")
+            apply_reviewed_patterns(tables,{"source_sha256":SOURCE_SHA,"new_stops":[],"patterns":[patch]},SOURCE_SHA)
+            valid.append((mid.length,patch,{**result,"old_ferrocarril_m":round(old_fer,1),"new_ferrocarril_m":round(new_fer,1),
+                "quinta_coverage":round(coverage(named,fifth),3)}))
+        except (ValueError,RuntimeError) as exc:
+            rejections.append(str(exc))
+    qa["rejections"]=rejections
+    if not valid:
+        return None,{**qa,"status":"blocked: no candidate passed road and stop gates"}
+    _,patch,result=min(valid,key=lambda x:x[0])
+    return patch,{**qa,**result,"status":"provisional_partial_correction_passed","calle17_pending":True}
+
+
 def route2_candidates(tables,pattern,line,roads,data,gh):
     # The announcement specifies Ambalá/Calle 69 -> Jordán etapa 9 ->
     # Calle 64/Carrera Quinta. A named neighborhood witness must be available;
     # it is NOT used as a boarding point or arbitrary waypoint.
     landmarks=landmark_points(data,r"jordan.*(?:\b9\b|\bix\b|novena)")
     start=intersections(roads,"avenida ambala","calle 69")
+    direct_count=len(start)
+    if not start:
+        start=roundabout_junctions(data,roads)
     end=intersections(roads,"calle 64","carrera 5")
     pairs=closest_junction_pairs(line,start,end,max_distance=60,max_span=3500)
-    report={"trip_id":pattern["source_trip_id"],"ambala_69_junctions":len(start),
+    report={"trip_id":pattern["source_trip_id"],"ambala_69_direct_junctions":direct_count,"ambala_69_junctions":len(start),
+            "ambala_69_evidence":source_junction_evidence(line,start),"calle64_quinta_evidence":source_junction_evidence(line,end),
             "calle64_quinta_junctions":len(end),"source_pairs":len(pairs),
             "jordan9_landmarks":[{"name":n,"osm_lon_lat":lonlat(p)} for n,p in landmarks],
             "rejections":[]}
@@ -431,7 +571,11 @@ def main():
         landmarks=fetch_osm(landmark_query())
     except RuntimeError:
         landmarks={"elements":[]}
-    data={"elements":data["elements"]+landmarks["elements"]}
+    try:
+        rings=fetch_osm(route2_roundabout_query())
+    except RuntimeError:
+        rings={"elements":[]}
+    data={"elements":data["elements"]+landmarks["elements"]+rings["elements"]}
     report={"source_url":SOURCE,"source_sha256":SOURCE_SHA,"route_corridors":{},
             "route37":{"status":"blocked","detail":"No unique old-direction crossing"},
             "publication_ready":False}
@@ -512,7 +656,17 @@ def main():
             except (ValueError,RuntimeError,KeyError) as exc:
                 report["route2"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
         elif p["route"]=="40":
-            report["route40"].append(route40_diagnostic(p,line,roads,data))
+            try:
+                other=next(lines[q["source_trip_id"]] for q in patterns if q["route"]=="40" and q["source_trip_id"]!=p["source_trip_id"])
+                gh=GraphHopper(os.environ["GRAPHHOPPER_URL"],profile=os.getenv("GRAPHHOPPER_PROFILE","bus"))
+                patch,qa=route40_candidate(tables,p,line,roads,data,other,gh)
+                if patch:
+                    trial={**review,"patterns":review["patterns"]+[patch]}
+                    apply_reviewed_patterns(tables,trial,SOURCE_SHA)
+                    review=trial
+                report["route40"].append(qa)
+            except (ValueError,RuntimeError,KeyError,StopIteration) as exc:
+                report["route40"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
     report["provisional_pattern_count"]=len(review["patterns"])
     (args.out/"corridor_report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     (args.out/"provisional_pattern_review.json").write_text(json.dumps(review,indent=2)+"\n")
