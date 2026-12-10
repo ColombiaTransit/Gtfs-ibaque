@@ -249,6 +249,33 @@ def main():
                                  "old_shape_min_distance_m":None if road.is_empty else round(line.distance(road),1),
                                  "old_shape_fraction_near_road":round(coverage(line,road,step=20),4)})
         report["route_corridors"].setdefault(route,[]).append({"trip_id":p["source_trip_id"],"roads":measurements})
+    # Detailed junction diagnostics: distinguish missing OSM topology, source
+    # shape offset, duplicate candidates and a genuinely absent old street.
+    diag=[]
+    for p in patterns:
+        if p["route"]!="37":
+            continue
+        line=lines[p["source_trip_id"]]
+        js={}
+        for street in ("calle 15","calle 16"):
+            for carrera in ("carrera 1","carrera 5"):
+                key=street+"/"+carrera
+                js[key]=[{"osm_node":n,"xy":lonlat(pt),
+                          "source_distance_m":round(line.distance(Point(pt)),1),
+                          "source_progress_m":round(line.project(Point(pt)),1)}
+                         for n,pt in intersections(roads,street,carrera)]
+        pairs=[]
+        for na,a in intersections(roads,"calle 16","carrera 1"):
+            for nb,b in intersections(roads,"calle 16","carrera 5"):
+                if max(line.distance(Point(a)),line.distance(Point(b)))>150:
+                    continue
+                lo,hi=sorted([line.project(Point(a)),line.project(Point(b))])
+                seg=substring(line,lo,hi)
+                pairs.append({"nodes":[na,nb],"length_m":round(hi-lo,1),
+                    "old_coverage":round(coverage(seg,union_road(roads,"calle 16")),3),
+                    "endpoint_distances_m":[round(line.distance(Point(x)),1) for x in (a,b)]})
+        diag.append({"trip_id":p["source_trip_id"],"junctions":js,"old_pairs":pairs})
+    report["route37_junction_diagnostics"]=diag
     matches37=[]
     for p in patterns:
         if p["route"]=="37":
