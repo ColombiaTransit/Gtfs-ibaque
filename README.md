@@ -128,3 +128,7 @@ The [route 8 / Cay / Juntas research review](research/route8_cay_juntas_routing_
 ## Route 48 Juntas branch validation
 
 The [Juntas branch evidence and stop QA](research/route48_juntas_qa_2026_11_20.md) audits the incomplete 17/85-stop source patterns, previously generated rural GraphHopper candidates, and an optional narrow organization Overpass boarding-stop query. The [GitHub Action](.github/workflows/audit-route48-juntas.yml) **reuses research artifacts without rerouting all fourteen routes**. No generated GTFS, stop IDs, or branch frequencies are changed by this research.
+
+## December 2026 completion work
+
+The preview now supports [explicit reviewed pattern replacements](research/completion_2026_12_10.md), provisionally corrects the route 8 direction anomaly, and provisionally fills the route 28 evening gap. The reviewed-pattern register starts empty; no October geometry is claimed verified or changed. Publication remains blocked by upstream licensing and incomplete operational evidence.

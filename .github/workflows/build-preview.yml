@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - scripts/build_gtfs.py
+      - scripts/reviewed_patterns.py
+      - tests/test_reviewed_patterns.py
+      - research/reviewed_patterns.json
       - scripts/fare_v2.py
       - tests/test_build_gtfs.py
       - tests/test_fare_v2.py
@@ -38,6 +41,7 @@ jobs:
             --download \
             --start-date 20261120 \
             --days 90 \
+            --pattern-review research/reviewed_patterns.json \
             --output build/ibague-research-preview.zip \
             --report build/ibague_generator_report.json
       - uses: actions/setup-java@v4

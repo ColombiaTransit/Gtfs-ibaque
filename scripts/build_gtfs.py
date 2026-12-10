@@ -21,6 +21,7 @@ import zipfile
 from pathlib import Path
 
 from fare_v2 import make_2026_fares
+from reviewed_patterns import apply_reviewed_patterns, provisional_direction_correction
 
 SOURCE_SHA256 = "7cf772c89dec4ac1a0f97e709c9db519ad8d146caaf2121fe624c149ed29c050"
 SOURCE_URL = "https://raw.githubusercontent.com/omtu-unibague/gtfs-ibague/55be037eaeaa7031eb095af53929e4ef2caaba9a/gtfs_ibague.zip"
@@ -89,11 +90,11 @@ def clock_segments(route: str, day: str, window: str) -> list[tuple[int, int, st
     blocks = PERIODS
     if route == "28":
         # This is a documented historical peak exception; 18:00-19:30 is
-        # UNRESOLVED and intentionally not generated instead of guessing.
+        # provisionally treated as valley service, not a verified legal cutoff.
         blocks = (("04:40", "06:00", "NOC"), ("06:00", "08:30", "HP"),
                   ("08:30", "11:30", "HV"), ("11:30", "14:30", "HP"),
                   ("14:30", "16:00", "HV"), ("16:00", "18:00", "HP"),
-                  ("19:30", "22:00", "NOC"))
+                  ("18:00", "19:30", "HV"), ("19:30", "22:00", "NOC"))
     return [(max(start, hm(a)), min(end, hm(b)), p) for a, b, p in blocks
             if max(start, hm(a)) < min(end, hm(b))]
 
@@ -252,9 +253,12 @@ def csv_bytes(rows: list[dict], fields: list[str] | None = None) -> bytes:
 def build(source: dict[str, list[dict]], legal: list[dict], start: dt.date, days: int,
           holidays: set[dt.date] | dict[dt.date, str], stop_overrides: Path | None = None,
           fare_rates: list[dict] | None = None,
-          fare_scope: list[dict] | None = None) -> tuple[dict[str, bytes], dict]:
+          fare_scope: list[dict] | None = None,
+          pattern_review: dict | None = None) -> tuple[dict[str, bytes], dict]:
     if not 1 <= days <= 366:
         raise ValueError("days must be 1..366")
+    source, applied_patterns = apply_reviewed_patterns(source, pattern_review, SOURCE_SHA256)
+    source, direction_review = provisional_direction_correction(source)
     original_routes, original_trips = source["routes.txt"], source["trips.txt"]
     legal_by_label = {r["route"]: r for r in legal}
     if len(legal_by_label) != len(legal):
@@ -342,8 +346,7 @@ def build(source: dict[str, list[dict]], legal: list[dict], start: dt.date, days
                 generated[route_label] += len(generated_periods)
     if not out_trips:
         raise ValueError("All source trip patterns were excluded")
-    # Keep exact source shapes and stop identities: post-19 Oct 2026 route changes
-    # are an explicit publication blocker, NOT synthesized here.
+    # Preserve source shapes unless a provenance-checked pattern replacement was supplied.
     tables = {
         "agency.txt": csv_bytes(source["agency.txt"]),
         "routes.txt": csv_bytes(original_routes),
@@ -386,13 +389,16 @@ def build(source: dict[str, list[dict]], legal: list[dict], start: dt.date, days
         "fares_v2": fare_report,
         "excluded_patterns": excluded, "uncovered_pattern_day": uncovered,
         "provisional_equal_variant_splits": pattern_split,
-        "route_28_unmodeled_evening_minutes": "18:00-19:30 weekdays/Saturdays (clipped to route window)",
+        "route_28_provisional_evening": "18:00-19:30 weekdays/Saturdays uses HV (assumption, clipped to route window)",
+        "provisional_direction_corrections": direction_review,
+        "reviewed_pattern_replacements": applied_patterns,
+        "modified_routes_pending_pattern_review": sorted(MODIFIED_ROUTES - {("7" if label(routes[rid]) == "4/7" else label(routes[rid])) for rid in routes if all(t["trip_id"] in {p["trip_id"] for p in applied_patterns} for t in original_trips if t["route_id"] == rid) and any(t["route_id"] == rid for t in original_trips)}, key=int),
         "publication_blockers": [
             "No explicit reuse/redistribution license for upstream GTFS",
             "Historical 2022 HP/HV/NOC boundaries used provisionally (2024 and 2026 amendments unavailable)",
             "Unverified post-2026-10-19 geometry and stop patterns on modified routes",
             "Unresolved separate route 4/7 versus route 4 and route 7, plus route 39 and four feeders",
-            "Route 28 18:00-19:30 status and routes 35/48 branch allocations unresolved",
+            "Route 28 18:00-19:30 provisional HV; routes 35/48 branch allocations unresolved",
             "Trip pattern interleaving when multiple variants in a direction is provisional",
         ],
     }
@@ -418,6 +424,7 @@ def main() -> int:
     parser.add_argument("--days", type=int, default=90)
     parser.add_argument("--legal", type=Path, default=Path("research/official_resolution_005549_frequencies.csv"))
     parser.add_argument("--approved-stop-overrides", type=Path)
+    parser.add_argument("--pattern-review", type=Path, help="Explicit reviewed pattern replacements JSON; never auto-promotes candidates")
     parser.add_argument("--fare-rates", type=Path, default=Path("research/official_fares_2026.csv"))
     parser.add_argument("--fare-route-scope", type=Path, default=Path("research/fare_route_scope_2026.csv"))
     parser.add_argument("--output", type=Path, default=Path("build/ibague-research-preview.zip"))
@@ -435,7 +442,8 @@ def main() -> int:
     dates = get_colombia_holidays(start, args.days)
     tables, report = build(source_tables, official, start, args.days, dates, args.approved_stop_overrides,
                            fare_rates=read_csv_file(args.fare_rates),
-                           fare_scope=read_csv_file(args.fare_route_scope))
+                           fare_scope=read_csv_file(args.fare_route_scope),
+                           pattern_review=json.loads(args.pattern_review.read_text(encoding="utf-8")) if args.pattern_review else None)
     write_zip(args.output, tables)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
