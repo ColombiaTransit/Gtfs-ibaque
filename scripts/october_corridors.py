@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 from shapely.geometry import LineString, Point
-from shapely.ops import substring, unary_union
+from shapely.ops import substring, unary_union, nearest_points
 from pyproj import Transformer
 from route_changed_shapes_graphhopper import GraphHopper, SOURCE_URL, SOURCE_SHA, HEADERS, source_tables, manifest
 from reviewed_patterns import apply_reviewed_patterns
@@ -57,13 +57,15 @@ def matches(name, road):
         return bool(re.search(r"\b"+road+r"\b",n))
     if road.startswith("avenida "):
         return n in (road,road.removeprefix("avenida "))
+    if road.startswith("carrera "):
+        return n in (road, "avenida "+road, "avenida "+road.removeprefix("carrera "))
     return n == road
 
 
 def road_query():
     # OSM names and alternate names differ; use broad regex here, exact
     # normalization locally. Named roads only, no nationwide query.
-    rx = "([Cc]alle|[Cc][Ll]|[Cc]arrera|[Cc]ra|[Kk]r|[Aa]mbal|[Tt]afur|[Vv]ersalles|[Ff]errocarril|[Gg]uabinal|[Tt]obog)"
+    rx = "([Cc]alle|[Cc][Ll]|[Cc]arrera|[Cc]ra|[Kk]r|[Qq]uinta|[Aa]venida|[Aa]mbal|[Tt]afur|[Vv]ersalles|[Ff]errocarril|[Gg]uabinal|[Tt]obog)"
     return f'[out:json][timeout:90];way["highway"]["name"~"{rx}"]({BBOX});out body geom;'
 
 
@@ -120,7 +122,30 @@ def road_index(data):
 def intersections(roads,a,b):
     na={n:p for _,ns,_ in roads.get(a,[]) for n,p in ns.items()}
     nb={n for _,ns,_ in roads.get(b,[]) for n in ns}
-    return sorted((n,na[n]) for n in na.keys() & nb)
+    shared=sorted((n,na[n]) for n in na.keys() & nb)
+    if shared:
+        return shared
+    # Some divided-road junctions are represented by short connector ways.
+    # A geometric fallback is a routing waypoint, not a topology assertion:
+    # only named-road segments within 12m, then GraphHopper must traverse both.
+    candidates=[]
+    for wa,_,la in roads.get(a,[]):
+        for wb,_,lb in roads.get(b,[]):
+            if la.distance(lb)>12:
+                continue
+            p,q=nearest_points(la,lb)
+            candidates.append((f"near:{wa}:{wb}",((p.x+q.x)/2,(p.y+q.y)/2)))
+    return sorted(candidates)
+
+
+def clustered_junctions(entries, reference=None):
+    """Consolidate divided carriageway nodes of one junction, not distinct blocks."""
+    ranked=sorted(entries,key=lambda x:(Point(x[1]).distance(reference) if reference is not None else 0,str(x[0])))
+    kept=[]
+    for key,point in ranked:
+        if all(Point(point).distance(Point(other))>25 for _,other in kept):
+            kept.append((key,point))
+    return kept
 
 
 def union_road(roads,key):
@@ -145,8 +170,8 @@ def find_old_crossing(line,roads):
     if old.is_empty or new.is_empty:
         return None
     candidates=[]
-    for _,a in intersections(roads,"calle 16","carrera 1"):
-        for _,b in intersections(roads,"calle 16","carrera 5"):
+    for _,a in clustered_junctions(intersections(roads,"calle 16","carrera 1"),line):
+        for _,b in clustered_junctions(intersections(roads,"calle 16","carrera 5"),line):
             pa,pb=Point(a),Point(b)
             if max(line.distance(pa),line.distance(pb))>35:
                 continue
@@ -159,7 +184,7 @@ def find_old_crossing(line,roads):
             # rejecting ambiguous/missing alternatives.
             options=[]
             for oldp,carrera in ((pa,"carrera 1"),(pb,"carrera 5")):
-                ranked=sorted((oldp.distance(Point(p)),n,p) for n,p in intersections(roads,"calle 15",carrera))
+                ranked=sorted((oldp.distance(Point(p)),str(n),p) for n,p in clustered_junctions(intersections(roads,"calle 15",carrera),oldp))
                 if not ranked or ranked[0][0]>220 or (len(ranked)>1 and ranked[1][0]-ranked[0][0]<15):
                     break
                 options.append(ranked[0][2])
