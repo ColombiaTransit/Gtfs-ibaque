@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from shapely.geometry import LineString
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from october_corridors import norm,matches,coverage,intersections,find_old_crossing,clustered_junctions
+from october_corridors import norm,matches,coverage,intersections,find_old_crossing,clustered_junctions,closest_junction_pairs,landmark_points
 
 class CorridorTests(unittest.TestCase):
     def test_exact_street_names(self):
@@ -39,3 +39,14 @@ class CorridorTests(unittest.TestCase):
     def test_named_road_coverage(self):
         self.assertEqual(coverage(LineString([(0,0),(100,0)]),LineString([(0,0),(100,0)])),1)
         self.assertEqual(coverage(LineString([(0,100),(100,100)]),LineString([(0,0),(100,0)])),0)
+
+    def test_junction_pair_order(self):
+        line=LineString([(0,0),(1000,0)])
+        pairs=closest_junction_pairs(line,[(1,(800,0))],[(2,(200,0))])
+        self.assertEqual(len(pairs),1)
+        self.assertTrue(pairs[0]["reverse"])
+        self.assertEqual(pairs[0]["start"],(200,0))
+    def test_named_landmark_requires_geographic_tag(self):
+        data={"elements":[{"type":"node","lat":4.44,"lon":-75.2,"tags":{"name":"Jordán etapa 9","place":"neighbourhood"}},
+                          {"type":"node","lat":4.45,"lon":-75.21,"tags":{"name":"Jordán etapa 9"}}]}
+        self.assertEqual(len(landmark_points(data,r"jordan.*9")),1)
