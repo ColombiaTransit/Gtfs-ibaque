@@ -1,0 +1,40 @@
+name: Publish validated research code prerelease
+on:
+  push:
+    branches:
+      - publish-v0.1.0-alpha.1
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/publish-v0.1.0-alpha.1'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ColombiaTransit/Gtfs-ibaque
+      TARGET: fa7316a738e23f7b02b2c9128bdcf3cc94133ff1
+      TESTED: 27f847511edd8f235b9fc4c808804c04704e5e8d
+      TAG: v0.1.0-alpha.1
+    steps:
+      - name: Verify the exact successful build and merged tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO/actions/runs/48609007196" --jq .conclusion)" = success
+          test "$(gh api "repos/$REPO/actions/runs/48609007196" --jq .head_sha)" = "$TESTED"
+          test "$(gh api "repos/$REPO/git/commits/$TESTED" --jq .tree.sha)" = "$(gh api "repos/$REPO/git/commits/$TARGET" --jq .tree.sha)"
+          test "$(gh api "repos/$REPO/pulls/8" --jq .merged)" = true
+      - uses: actions/checkout@v4
+      - name: Publish prerelease of code only
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            test "$(gh release view "$TAG" --repo "$REPO" --json isPrerelease --jq .isPrerelease)" = true
+            test "$(gh api "repos/$REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+            exit 0
+          fi
+          gh release create "$TAG" --repo "$REPO" --target "$TARGET" --title "Ibagué GTFS research preview v0.1.0-alpha.1" --prerelease --latest=false --notes-file release-notes/v0.1.0-alpha.1.md
+          gh release view "$TAG" --repo "$REPO" --json url,isPrerelease,tagName
