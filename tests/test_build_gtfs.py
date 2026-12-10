@@ -55,10 +55,11 @@ class TestGenerator(unittest.TestCase):
         self.assertEqual(out[-1], (hm("19:30"), hm("20:30"), "NOC"))
         self.assertEqual(clock_segments("1", "SU", "05:30-20:30"), [(hm("05:30"), hm("20:30"), "FLAT")])
 
-    def test_route_28_does_not_guess_unverified_evening(self):
+    def test_route_28_provisional_evening_preserves_span(self):
         periods = clock_segments("28", "WK", "05:00-20:00")
         self.assertIn((hm("16:00"), hm("18:00"), "HP"), periods)
-        self.assertFalse(any(a < hm("19:30") and b > hm("18:00") for a, b, _ in periods))
+        self.assertIn((hm("18:00"), hm("19:30"), "HV"), periods)
+        self.assertTrue(all(left[1] == right[0] for left, right in zip(periods, periods[1:])))
 
     def test_offset_normalization_and_shape_distance_removed(self):
         normalized, reason = template_offsets(source()["stop_times.txt"])
@@ -129,6 +130,18 @@ class TestGenerator(unittest.TestCase):
             path = Path(td)/"preview.zip"
             write_zip(path, tables)
             self.assertTrue(path.is_file())
+
+    def test_route_7_official_rename_preserves_route_id(self):
+        s = source()
+        s["routes.txt"][0]["route_short_name"] = "RUTA 4/7"
+        tables, report = build(s, legal("4/7"), dt.date(2026, 12, 10), 30, set())
+        route = parse(tables["routes.txt"])[0]
+        self.assertEqual(route["route_id"], "1")
+        self.assertEqual(route["route_short_name"], "7")
+        self.assertEqual(report["route_label_changes"][0]["old"], "4/7")
+        self.assertEqual(report["covered_routes"], 1)
+        self.assertTrue(all(t["route_id"] == "1" for t in parse(tables["trips.txt"])))
+        self.assertEqual(s["routes.txt"][0]["route_short_name"], "RUTA 4/7")
 
     def test_zero_night_frequency_suppresses_route_29_night(self):
         s = source()
