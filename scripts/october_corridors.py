@@ -66,10 +66,14 @@ def road_query():
     # OSM names and alternate names differ; use broad regex here, exact
     # normalization locally. Named roads only, no nationwide query.
     rx = "([Cc]alle|[Cc][Ll]|[Cc]arrera|[Cc]ra|[Kk]r|[Qq]uinta|[Aa]venida|[Aa]mbal|[Tt]afur|[Vv]ersalles|[Ff]errocarril|[Gg]uabinal|[Tt]obog)"
-    return f'[out:json][timeout:90];(way["highway"]["name"~"{rx}"]({BBOX});nwr["name"~"[Jj]ord[aá]n.*(9|[Ii][Xx]|[Nn]ovena)|[Vv]ersalles"]({BBOX}););out body geom center;'
+    return f'[out:json][timeout:90];way["highway"]["name"~"{rx}"]({BBOX});out body geom;'
 
 
-def fetch_osm():
+def landmark_query():
+    return f'[out:json][timeout:60];nwr["name"~"[Jj]ord[aá]n.*(9|[Ii][Xx]|[Nn]ovena)|[Vv]ersalles"]({BBOX});out body center;'
+
+
+def fetch_osm(query=None):
     url = os.environ.get("API_OVERPASS","").strip().rstrip("/")
     if not url:
         raise RuntimeError("API_OVERPASS is not configured")
@@ -84,7 +88,7 @@ def fetch_osm():
         raise RuntimeError("Incomplete Cloudflare token")
     if ident:
         headers.update({"CF-Access-Client-Id":ident,"CF-Access-Client-Secret":secret})
-    req=urllib.request.Request(url,data=urllib.parse.urlencode({"data":road_query()}).encode(),headers=headers)
+    req=urllib.request.Request(url,data=urllib.parse.urlencode({"data":query or road_query()}).encode(),headers=headers)
     try:
         with urllib.request.urlopen(req,timeout=130) as res:
             data=json.load(res)
@@ -421,6 +425,13 @@ def main():
     patterns=manifest(tables,set(ROADS))["patterns"]
     data=fetch_osm()
     roads=road_index(data)
+    if not roads.get("calle 15") or not roads.get("calle 16"):
+        raise RuntimeError("Named-road query did not return usable way geometry")
+    try:
+        landmarks=fetch_osm(landmark_query())
+    except RuntimeError:
+        landmarks={"elements":[]}
+    data={"elements":data["elements"]+landmarks["elements"]}
     report={"source_url":SOURCE,"source_sha256":SOURCE_SHA,"route_corridors":{},
             "route37":{"status":"blocked","detail":"No unique old-direction crossing"},
             "publication_ready":False}
