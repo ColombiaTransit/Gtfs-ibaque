@@ -28,11 +28,11 @@ from reviewed_patterns import apply_reviewed_patterns
 SOURCE = "https://www.ibague.gov.co/portal/noticias/23334-este-lunes-cambiaran-los-recorridos-de-14-rutas-de-busetas-en-ibague-conozca-sus"
 ROADS = {
     "2": ("avenida ambala", "calle 69", "calle 64", "carrera 5"),
-    "19": ("avenida pedro tafur",),
-    "21": ("carrera 5", "versalles"),
+    "19": ("avenida pedro tafur", "calle 145", "via aeropuerto"),
+    "21": ("carrera 5", "carrera 2a", "calle 46", "versalles"),
     "37": ("calle 15", "calle 16", "carrera 1", "carrera 5"),
     "40": ("calle 17", "calle 42", "carrera 5", "avenida ferrocarril"),
-    "50": ("calle 42", "avenida guabinal", "tobogan"),
+    "50": ("avenida santa helena", "calle 42", "carrera 6", "calle 44", "avenida guabinal", "tobogan"),
 }
 # Search only a city-sized bbox around the existing urban routes.
 BBOX = "4.375,-75.275,4.478,-75.13"
@@ -56,6 +56,14 @@ def matches(name, road):
     n = norm(name)
     if road in ("versalles","tobogan"):
         return bool(re.search(r"\b"+road+r"\b",n))
+    if road=="via aeropuerto":
+        return n in ("via aeropuerto","via al aeropuerto","avenida aeropuerto","avenida al aeropuerto","via aeropuerto perales","via al aeropuerto perales","aeropuerto")
+    if road=="calle 145":
+        return n in ("calle 145","calle 145 variante","variante calle 145")
+    if road=="carrera 2a":
+        return n in ("carrera 2a","carrera 2 a","carrera 2a versalles","carrera 2 a versalles")
+    if road=="avenida santa helena":
+        return n in ("avenida santa helena","avenida santa elena","santa helena","santa elena")
     if road.startswith("avenida "):
         return n in (road,road.removeprefix("avenida "))
     if road.startswith("carrera "):
@@ -66,12 +74,12 @@ def matches(name, road):
 def road_query():
     # OSM names and alternate names differ; use broad regex here, exact
     # normalization locally. Named roads only, no nationwide query.
-    rx = "([Cc]alle|[Cc][Ll]|[Cc]arrera|[Cc]ra|[Kk]r|[Qq]uinta|[Aa]venida|[Aa]mbal|[Tt]afur|[Vv]ersalles|[Ff]errocarril|[Gg]uabinal|[Tt]obog)"
+    rx = "([Cc]alle|[Cc][Ll]|[Cc]arrera|[Cc]ra|[Kk]r|[Qq]uinta|[Aa]venida|[Aa]mbal|[Tt]afur|[Vv]ersalles|[Ff]errocarril|[Gg]uabinal|[Tt]obog|[Aa]eropuerto|[Vv]ariante)"
     return f'[out:json][timeout:90];way["highway"]["name"~"{rx}"]({BBOX});out body geom;'
 
 
 def landmark_query():
-    return f'[out:json][timeout:60];nwr["name"~"[Jj]ord[aá]n.*(9|[Ii][Xx]|[Nn]ovena)|[Vv]ersalles"]({BBOX});out body center;'
+    return f'[out:json][timeout:60];nwr["name"~"[Jj]ord[aá]n.*(9|[Ii][Xx]|[Nn]ovena)|[Vv]ersalles|[Aa]rboleda.*[Cc]ampestre|[Pp]iscinas.*[Oo]l[ií]mpic|[Tt]obog[aá]n"]({BBOX});out body center;'
 
 
 def fetch_osm(query=None):
@@ -647,33 +655,43 @@ def main():
             report["route37"]={"status":"blocked","detail":str(exc)}
     else:
         report["route37"]["matching_patterns"]=len(matches37)
+    from legal_corridor_batch import route19_candidate, remaining_landmark_evidence, legal_chain_candidate
+    report["route19"]=[]
+    report["route21"]=[]
+    report["route50"]=[]
     report["route2"]=[]
     report["route40"]=[]
     for p in patterns:
         line=lines[p["source_trip_id"]]
-        if p["route"]=="2":
+        if p["route"]=="19":
             try:
                 gh=GraphHopper(os.environ["GRAPHHOPPER_URL"],profile=os.getenv("GRAPHHOPPER_PROFILE","bus"))
-                patch,qa=route2_candidates(tables,p,line,roads,data,gh)
+                patch,qa=route19_candidate(tables,p,line,roads,data,gh)
                 if patch:
                     trial={**review,"patterns":review["patterns"]+[patch]}
                     apply_reviewed_patterns(tables,trial,SOURCE_SHA)
                     review=trial
-                report["route2"].append(qa)
+                report["route19"].append(qa)
             except (ValueError,RuntimeError,KeyError) as exc:
-                report["route2"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
-        elif p["route"]=="40":
+                report["route19"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
+        elif p["route"] in ("21","50"):
             try:
-                other=next(lines[q["source_trip_id"]] for q in patterns if q["route"]=="40" and q["source_trip_id"]!=p["source_trip_id"])
                 gh=GraphHopper(os.environ["GRAPHHOPPER_URL"],profile=os.getenv("GRAPHHOPPER_PROFILE","bus"))
-                patch,qa=route40_candidate(tables,p,line,roads,data,other,gh)
+                patch,qa=legal_chain_candidate(tables,p,line,roads,data,gh)
                 if patch:
                     trial={**review,"patterns":review["patterns"]+[patch]}
                     apply_reviewed_patterns(tables,trial,SOURCE_SHA)
                     review=trial
-                report["route40"].append(qa)
-            except (ValueError,RuntimeError,KeyError,StopIteration) as exc:
-                report["route40"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
+                report["route"+p["route"]].append(qa)
+            except (ValueError,RuntimeError,KeyError) as exc:
+                report["route"+p["route"]].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
+        elif p["route"]=="2":
+            # Parked until the exact legal street sequence is available.
+            report["route2"].append({"trip_id":p["source_trip_id"],"status":"parked: source 576–634m from new roundabout"})
+            continue
+        elif p["route"]=="40":
+            report["route40"].append({"trip_id":p["source_trip_id"],"status":"parked: earlier candidates did not follow Quinta"})
+            continue
     report["provisional_pattern_count"]=len(review["patterns"])
     (args.out/"corridor_report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     (args.out/"provisional_pattern_review.json").write_text(json.dumps(review,indent=2)+"\n")

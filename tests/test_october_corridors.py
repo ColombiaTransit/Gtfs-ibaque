@@ -59,3 +59,13 @@ class CorridorTests(unittest.TestCase):
         self.assertEqual(len(roundabout_junctions({"elements":[w]},roads)),1)
         roads["calle 69"]=[(2,{},LineString([(p[0][0]+500,p[0][1]),(p[1][0]+500,p[1][1])]))]
         self.assertEqual(roundabout_junctions({"elements":[w]},roads),[])
+
+    def test_airport_road_aliases(self):
+        self.assertTrue(matches("Vía al Aeropuerto","via aeropuerto"))
+        self.assertTrue(matches("Calle 145 Variante","calle 145"))
+        self.assertFalse(matches("Calle 145A","calle 145"))
+
+    def test_legal_street_aliases(self):
+        self.assertTrue(matches("Carrera 2 A Versalles","carrera 2a"))
+        self.assertTrue(matches("Av. Santa Elena","avenida santa helena"))
+        self.assertFalse(matches("Carrera 2","carrera 2a"))
