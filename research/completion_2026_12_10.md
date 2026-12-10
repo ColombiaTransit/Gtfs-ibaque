@@ -9,3 +9,7 @@ This is an unpublished research preview. Two explicit provisional timetable deci
 ## Remaining work
 
 First verify 2, 19, 21, 37, 40, 50 using official October road segments, then 1, 7, 8, 9, 15, 28, 29, 48; route 35 Cay additionally. No stop-first geometry is automatically promoted. Feeder schedules, route 4/39, and Cay/Juntas branch patterns remain incomplete. Official stop coordinates are missing, including Juntas (zero tagged OSM results); Flex may be considered after checking actual hail-and-ride policy. No branch schedules duplicated. Upstream license is a release blocker independent of validator results. No public ZIP or release.
+
+## Confirmed route 7 display correction
+
+The municipality's 18 October 2026 notice explicitly renames the combined 4/7 service to route 7 effective 19 October. The output uses short name `7` while preserving the original route_id and matching the legal `4/7` headway register. No new standalone route 4 is synthesized; route 7's changed streets still require reconstruction. Source: https://www.ibague.gov.co/portal/noticias/23334-este-lunes-cambiaran-los-recorridos-de-14-rutas-de-busetas-en-ibague-conozca-sus

@@ -132,3 +132,5 @@ The [Juntas branch evidence and stop QA](research/route48_juntas_qa_2026_11_20.m
 ## December 2026 completion work
 
 The preview now supports [explicit reviewed pattern replacements](research/completion_2026_12_10.md), provisionally corrects the route 8 direction anomaly, and provisionally fills the route 28 evening gap. The reviewed-pattern register starts empty; no October geometry is claimed verified or changed. Publication remains blocked by upstream licensing and incomplete operational evidence.
+
+The December preview also applies the officially announced 4/7 → 7 display-name change without changing route IDs or the legal headway mapping. Separate route 4 is still missing.

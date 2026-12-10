@@ -347,9 +347,19 @@ def build(source: dict[str, list[dict]], legal: list[dict], start: dt.date, days
     if not out_trips:
         raise ValueError("All source trip patterns were excluded")
     # Preserve source shapes unless a provenance-checked pattern replacement was supplied.
+    # The municipality explicitly renamed the combined 4/7 service to 7
+    # on 19 October. Keep the original route_id and legal-frequency lookup.
+    # This is not a reconstruction of the separately advertised route 4.
+    output_routes = [dict(r) for r in original_routes]
+    route_label_changes = []
+    for r in output_routes:
+        if label(r) == "4/7":
+            r["route_short_name"] = "7"
+            route_label_changes.append({"route_id": r["route_id"], "old": "4/7", "new": "7",
+                "source_url": "https://www.ibague.gov.co/portal/noticias/23334-este-lunes-cambiaran-los-recorridos-de-14-rutas-de-busetas-en-ibague-conozca-sus"})
     tables = {
         "agency.txt": csv_bytes(source["agency.txt"]),
-        "routes.txt": csv_bytes(original_routes),
+        "routes.txt": csv_bytes(output_routes),
         "stops.txt": csv_bytes(stops),
         "shapes.txt": csv_bytes(source["shapes.txt"]),
         "trips.txt": csv_bytes(out_trips),
@@ -391,13 +401,14 @@ def build(source: dict[str, list[dict]], legal: list[dict], start: dt.date, days
         "provisional_equal_variant_splits": pattern_split,
         "route_28_provisional_evening": "18:00-19:30 weekdays/Saturdays uses HV (assumption, clipped to route window)",
         "provisional_direction_corrections": direction_review,
+        "route_label_changes": route_label_changes,
         "reviewed_pattern_replacements": applied_patterns,
         "modified_routes_pending_pattern_review": sorted(MODIFIED_ROUTES - {("7" if label(routes[rid]) == "4/7" else label(routes[rid])) for rid in routes if all(t["trip_id"] in {p["trip_id"] for p in applied_patterns} for t in original_trips if t["route_id"] == rid) and any(t["route_id"] == rid for t in original_trips)}, key=int),
         "publication_blockers": [
             "No explicit reuse/redistribution license for upstream GTFS",
             "Historical 2022 HP/HV/NOC boundaries used provisionally (2024 and 2026 amendments unavailable)",
             "Unverified post-2026-10-19 geometry and stop patterns on modified routes",
-            "Unresolved separate route 4/7 versus route 4 and route 7, plus route 39 and four feeders",
+            "Route 7 geometry and standalone route 4, route 39 and four feeders unresolved",
             "Route 28 18:00-19:30 provisional HV; routes 35/48 branch allocations unresolved",
             "Trip pattern interleaving when multiple variants in a direction is provisional",
         ],

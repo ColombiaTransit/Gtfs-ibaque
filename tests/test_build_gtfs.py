@@ -131,6 +131,18 @@ class TestGenerator(unittest.TestCase):
             write_zip(path, tables)
             self.assertTrue(path.is_file())
 
+    def test_route_7_official_rename_preserves_route_id(self):
+        s = source()
+        s["routes.txt"][0]["route_short_name"] = "RUTA 4/7"
+        tables, report = build(s, legal("4/7"), dt.date(2026, 12, 10), 30, set())
+        route = parse(tables["routes.txt"])[0]
+        self.assertEqual(route["route_id"], "1")
+        self.assertEqual(route["route_short_name"], "7")
+        self.assertEqual(report["route_label_changes"][0]["old"], "4/7")
+        self.assertEqual(report["covered_routes"], 1)
+        self.assertTrue(all(t["route_id"] == "1" for t in parse(tables["trips.txt"])))
+        self.assertEqual(s["routes.txt"][0]["route_short_name"], "RUTA 4/7")
+
     def test_zero_night_frequency_suppresses_route_29_night(self):
         s = source()
         s["routes.txt"][0]["route_short_name"] = "RUTA 29"
