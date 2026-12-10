@@ -37,7 +37,7 @@ HEADWAY_KEYS = {
     "SU": {"FLAT": "sunday_holiday_min"},
 }
 HOURS_KEYS = {"WK": "weekday_service_hours", "SA": "saturday_service_hours", "SU": "sunday_holiday_service_hours"}
-MODIFIED_ROUTES = {"1", "2", "7", "8", "9", "15", "19", "21", "28", "29", "37", "40", "48", "50"}
+MODIFIED_ROUTES = {"1", "2", "7", "8", "9", "15", "19", "21", "28", "29", "37", "40", "48", "50", "53"}
 
 
 def read_csv_file(path: Path) -> list[dict[str, str]]:
@@ -223,6 +223,7 @@ def approved_stop_names(stops: list[dict], overrides: Path | None) -> list[dict]
         return []
     by_id = {r["stop_id"]: r for r in stops}
     applied = []
+    seen = set()
     for entry in read_csv_file(overrides):
         sid, newname = entry.get("stop_id", ""), entry.get("stop_name", "").strip()
         if entry.get("approved", "").strip().lower() != "yes" or not entry.get("source_url", "").strip():
@@ -232,8 +233,9 @@ def approved_stop_names(stops: list[dict], overrides: Path | None) -> list[dict]
         old = by_id[sid]["stop_name"]
         if "marcador de local" not in old.lower():
             raise ValueError(f"Override can only rename original placeholder {sid}")
-        if sid in applied:
+        if sid in seen:
             raise ValueError(f"Duplicate stop override {sid}")
+        seen.add(sid)
         by_id[sid]["stop_name"] = newname
         applied.append(sid)
     return applied

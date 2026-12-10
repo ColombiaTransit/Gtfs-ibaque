@@ -1,0 +1,350 @@
+{
+  "source": "https://ibague.gov.co/portal/admin/archivos/normatividad/2026/69845-RES-20261009145629.pdf",
+  "sha256": "fe718cac309bcc34dd75cec28140f9c99cd7f77ad8971b8e1778f56bc3ba41a1",
+  "evidence": "OCR of pinned scanned resolution; visual confirmation remains outstanding",
+  "cases": [
+    {
+      "route": "1",
+      "id": "airport_extension",
+      "page": 3,
+      "chain": [
+        "avenida pedro tafur",
+        "via aeropuerto",
+        "calle 145"
+      ],
+      "policy": "audit_only",
+      "reason": "New Arboleda terminal and La Samaria loop require verified boarding/return terminal evidence"
+    },
+    {
+      "route": "2",
+      "id": "jordan9_out",
+      "page": 3,
+      "chain": [
+        "avenida ambala",
+        "avenida 69",
+        "carrera 10",
+        "calle 67",
+        "calle 65",
+        "carrera 11c",
+        "calle 64",
+        "carrera 5"
+      ],
+      "bbox": [
+        4.429,
+        -75.218,
+        4.459,
+        -75.186
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "2",
+      "id": "jordan9_return",
+      "page": 3,
+      "chain": [
+        "carrera 8",
+        "calle 64",
+        "carrera 11c",
+        "calle 65",
+        "calle 67",
+        "carrera 10",
+        "avenida 69",
+        "avenida ambala"
+      ],
+      "bbox": [
+        4.429,
+        -75.218,
+        4.459,
+        -75.186
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "7",
+      "id": "central_return",
+      "page": 3,
+      "chain": [
+        "avenida ferrocarril",
+        "calle 19",
+        "carrera 1",
+        "calle 15",
+        "carrera 2",
+        "calle 19",
+        "carrera 1 sur"
+      ],
+      "bbox": [
+        4.425,
+        -75.255,
+        4.451,
+        -75.226
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "8",
+      "id": "calle100_out",
+      "page": 4,
+      "chain": [
+        "calle 118",
+        "carrera 3",
+        "carrera 4",
+        "calle 100",
+        "carrera 5"
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "9",
+      "id": "santa_cruz",
+      "page": 4,
+      "chain": [
+        "carrera 13a",
+        "calle 3",
+        "carrera 15",
+        "carrera 2 bis sur",
+        "carrera 13b",
+        "calle 2",
+        "carrera 13",
+        "calle 3"
+      ],
+      "bbox": [
+        4.425,
+        -75.265,
+        4.451,
+        -75.232
+      ],
+      "policy": "audit_only",
+      "reason": "Santa Cruz extension changes end/turnaround; need verified boarding stops and source-pattern boundary"
+    },
+    {
+      "route": "15",
+      "id": "central_truncation",
+      "page": 5,
+      "chain": [
+        "carrera 8",
+        "calle 10",
+        "carrera 4",
+        "calle 15",
+        "carrera 6"
+      ],
+      "bbox": [
+        4.424,
+        -75.255,
+        4.453,
+        -75.225
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "19",
+      "id": "airport_out",
+      "page": 5,
+      "chain": [
+        "calle 145",
+        "via aeropuerto",
+        "avenida pedro tafur"
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "19",
+      "id": "airport_return",
+      "page": 5,
+      "chain": [
+        "avenida pedro tafur",
+        "via aeropuerto",
+        "calle 145"
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "21",
+      "id": "versalles",
+      "page": 5,
+      "chain": [
+        "carrera 5",
+        "carrera 2a",
+        "calle 46",
+        "carrera 5"
+      ],
+      "bbox": [
+        4.424,
+        -75.222,
+        4.443,
+        -75.198
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "28",
+      "id": "caike",
+      "page": 6,
+      "chain": [],
+      "policy": "audit_only",
+      "reason": "Additional Sat/Sun/holiday departures from Caiké; no exact times or authorized boarding positions"
+    },
+    {
+      "route": "29",
+      "id": "market_detour",
+      "page": 6,
+      "chain": [
+        "calle 19",
+        "carrera 5",
+        "calle 22",
+        "carrera 4"
+      ],
+      "bbox": [
+        4.425,
+        -75.255,
+        4.451,
+        -75.226
+      ],
+      "policy": "conditional_only",
+      "reason": "Tue/Thu/Fri/Sat/Sun 05:00–12:00 only; do not apply to whole day"
+    },
+    {
+      "route": "35",
+      "id": "cay_branch",
+      "page": null,
+      "chain": [],
+      "policy": "audit_only",
+      "reason": "Every third departure; missing approved ordered branch stops and dispatch alignment"
+    },
+    {
+      "route": "37",
+      "id": "calle15_return",
+      "page": 7,
+      "chain": [
+        "carrera 1",
+        "calle 15",
+        "carrera 5"
+      ],
+      "bbox": [
+        4.435,
+        -75.248,
+        4.452,
+        -75.23
+      ],
+      "policy": "existing",
+      "reason": "Existing R48 provisional replacement; still requires approach/exit visual QA"
+    },
+    {
+      "route": "40",
+      "id": "versalles",
+      "page": 7,
+      "chain": [
+        "carrera 5",
+        "carrera 2a",
+        "calle 46",
+        "carrera 5"
+      ],
+      "bbox": [
+        4.424,
+        -75.222,
+        4.443,
+        -75.198
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "48",
+      "id": "guabinal_out",
+      "page": 7,
+      "chain": [
+        "calle 83",
+        "avenida guabinal",
+        "calle 64"
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "48",
+      "id": "guabinal_return",
+      "page": 7,
+      "chain": [
+        "calle 60",
+        "avenida guabinal",
+        "calle 67",
+        "carrera 8",
+        "calle 77",
+        "carrera 5"
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "48",
+      "id": "juntas",
+      "page": 8,
+      "chain": [],
+      "policy": "conditional_only",
+      "reason": "Mon–Sat every third, Sun/holiday all, 05:00 and 05:40 Juntas departures pending feeder; missing full branch stop order"
+    },
+    {
+      "route": "50",
+      "id": "tobogan_return",
+      "page": 8,
+      "chain": [
+        "avenida santa helena",
+        "calle 42",
+        "carrera 6",
+        "calle 44",
+        "avenida guabinal"
+      ],
+      "bbox": [
+        4.427,
+        -75.225,
+        4.446,
+        -75.2
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "53",
+      "id": "return_alpes",
+      "page": 8,
+      "chain": [
+        "avenida ambala",
+        "calle 65",
+        "carrera 16",
+        "calle 67",
+        "carrera 17",
+        "calle 61c"
+      ],
+      "policy": "preview"
+    },
+    {
+      "route": "53",
+      "id": "rodadero_terminal",
+      "page": 8,
+      "chain": [],
+      "policy": "conditional_only",
+      "reason": "Alminar Samoa remains temporary terminal until El Rodadero road is suitable"
+    }
+  ],
+  "missing_services": [
+    {
+      "route": "4",
+      "reason": "Separate poster; no separate legal headway or source pattern"
+    },
+    {
+      "route": "39",
+      "reason": "Poster only; missing source pattern and legal headway"
+    },
+    {
+      "route": "Chucuní",
+      "reason": "Individual departures by direction; need full verified timetable and stops"
+    },
+    {
+      "route": "Llanos del Combeima",
+      "reason": "05:30, 12:30, 17:30 daily; direction assignment and stops unknown"
+    },
+    {
+      "route": "San Bernardo",
+      "reason": "Origin/day-specific times and stops need verification"
+    },
+    {
+      "route": "Los Túneles",
+      "reason": "Origin/day-specific timetable and stops need verification"
+    }
+  ]
+}

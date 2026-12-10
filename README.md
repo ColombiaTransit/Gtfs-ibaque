@@ -93,7 +93,7 @@ The **Audit pinned upstream GTFS** GitHub Actions workflow runs both checks and 
 7. Add Colombian public holiday calendars and run the MobilityData GTFS Validator before feed publication.
 8. Confirm redistribution permission first: the source repository has no explicit license.
 
-No revised GTFS feed has been generated or published yet.
+A private revised GTFS preview is generated in CI; no public revised feed has been published.
 
 
 ## Research-only preview generator
@@ -109,7 +109,7 @@ The fare-only services expire on **31 December 2026**, even if the GTFS preview 
 
 ## October 2026 modified route geometry audit
 
-All **14** changed routes (30 source trip patterns) are indexed with their October 2026 [official new-route maps and specific street changes](research/route_changes_2026_10_19.md) and [machine-readable status register](research/route_changes_2026_10_19.csv). The November supplementary GTFS is not necessarily current for these geometry changes. All shape replacements are **pending** and none have been applied to the preview generator.
+All **14** changed routes (30 source trip patterns) are indexed with their October 2026 [official new-route maps and specific street changes](research/route_changes_2026_10_19.md) and [machine-readable status register](research/route_changes_2026_10_19.csv). The November supplementary GTFS is not necessarily current for these geometry changes. Route 37 has one provisional return pattern replacement in the standard preview. The legal act also includes route 53, making 15 legally modified routes. Other verified replacements, if any, are reported in the completion run; do not infer a fully verified route from a local splice.
 
 ## OSM GraphHopper shape reconstruction (October 2026 changed routes)
 
@@ -131,6 +131,10 @@ The [Juntas branch evidence and stop QA](research/route48_juntas_qa_2026_11_20.m
 
 ## December 2026 completion work
 
-The preview now supports [explicit reviewed pattern replacements](research/completion_2026_12_10.md), provisionally corrects the route 8 direction anomaly, and provisionally fills the route 28 evening gap. The reviewed-pattern register starts empty; no October geometry is claimed verified or changed. Publication remains blocked by upstream licensing and incomplete operational evidence.
+The preview now supports [explicit reviewed pattern replacements](research/completion_2026_12_10.md), provisionally corrects the route 8 direction anomaly, and provisionally fills the route 28 evening gap. The checked-in reviewed-pattern register remains empty; CI regenerates the provisional route 37 replacement and tests further legal candidates. No October geometry is claimed fully verified. Publication remains blocked by upstream licensing and incomplete operational evidence.
 
 The December preview also applies the officially announced 4/7 → 7 display-name change without changing route IDs or the legal headway mapping. Separate route 4 is still missing.
+
+## Consolidated completion pass
+
+[Completion pass documentation](research/completion_pass_2026_12_10.md) and [legal cases](research/legal_completion_cases.json) cover every legally changed route, route 35, missing services, conditional branches and the placeholder stop inventory. `completion_report.json` in the preview QA artifact distinguishes local provisional corrections from blockers. The [updated official data request](requests/solicitud_inventario_paraderos_2026-11-19.md) is prepared, not submitted. Mobility Database [mdb-3188](https://mobilitydatabase.org/feeds/gtfs/mdb-3188) still points to the same university archive (last listed dataset 28 May 2026); no new feed or explicit source reuse license was located on 10 December.

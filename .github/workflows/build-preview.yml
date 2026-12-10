@@ -8,6 +8,9 @@ on:
       - scripts/reviewed_patterns.py
       - scripts/october_corridors.py
       - scripts/legal_corridor_batch.py
+      - scripts/legal_completion.py
+      - tests/test_legal_completion.py
+      - research/legal_completion_cases.json
       - tests/test_october_corridors.py
       - tests/test_reviewed_patterns.py
       - research/reviewed_patterns.json
@@ -46,6 +49,7 @@ jobs:
           echo "::add-mask::$API_OVERPASS"
           echo "::add-mask::$GRAPHHOPPER_URL"
           python scripts/october_corridors.py --require-route37
+          python scripts/legal_completion.py
       - name: Build from SHA-256 pinned university GTFS
         shell: bash
         run: |
@@ -56,6 +60,7 @@ jobs:
             --start-date 20261120 \
             --days 90 \
             --pattern-review build/october-corridors/provisional_pattern_review.json \
+            --approved-stop-overrides build/october-corridors/geographic_stop_labels.csv \
             --output build/ibague-research-preview.zip \
             --report build/ibague_generator_report.json
       - uses: actions/setup-java@v4
@@ -136,6 +141,7 @@ jobs:
           counts = {s: sum(n.get('totalNotices', 0) for n in report.get('notices', []) if n.get('severity') == s)
                     for s in ('ERROR', 'WARNING', 'INFO')}
           print('MobilityData notice counts:', counts)
+          print('MobilityData notice codes:', [(n.get('code'),n.get('severity'),n.get('totalNotices')) for n in report.get('notices',[])])
           if counts['ERROR']:
               raise SystemExit('GTFS validator reported ERROR notices')
           PYVALIDATOR
@@ -146,8 +152,9 @@ jobs:
           name: ibague-research-preview-qa
           path: |
             build/october-corridors/corridor_report.json
+            build/october-corridors/completion_report.json
             build/legal_frequency_audit.json
             build/ibague_generator_report.json
             build/validator/**
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
