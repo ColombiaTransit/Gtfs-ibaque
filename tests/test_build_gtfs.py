@@ -120,6 +120,7 @@ class TestGenerator(unittest.TestCase):
         self.assertEqual({r["start_time"] for r in peak}, {"06:00:00", "06:06:00"})
         self.assertEqual(report["covered_routes"], 1)
         self.assertEqual(parse(tables["feed_info.txt"])[0]["feed_lang"], "es")
+        self.assertEqual(parse(tables["feed_info.txt"])[0]["feed_contact_url"], "https://github.com/ColombiaTransit/Gtfs-ibaque/issues")
         self.assertFalse(report["publication_ready"])
         self.assertEqual(report["remaining_unnamed_stops"], 1)
         self.assertTrue(report["holiday_effective_service_verified"])

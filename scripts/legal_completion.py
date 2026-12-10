@@ -409,6 +409,69 @@ def geographic_stop_labels(tables,features,osm):
     return labels,unresolved
 
 
+def route22_stop64_candidate(tables,gh):
+    """Repair the one documented upstream stop-to-shape warning, fail closed.
+
+    The pinned source explicitly serves stop 64 in R31 and four other
+    patterns. Preserve all original stop visits, IDs, positions and times.
+    Only splice the affected segment via the preceding and following stops.
+    """
+    pattern=next(p for p in manifest(tables,{"22"})["patterns"]
+                 if p["source_trip_id"]=="TRIP_R31")
+    qa={"route":"22","trip_id":"TRIP_R31","stop_id":"64","status":"blocked"}
+    if pattern["source_shape_id"]!="31":
+        return None,{**qa,"reason":"source shape identity changed"}
+    rows=sorted((r for r in tables["stop_times.txt"] if r["trip_id"]=="TRIP_R31"),
+                key=lambda r:int(r["stop_sequence"]))
+    ids=[r["stop_id"] for r in rows]
+    if ids.count("64")!=1:
+        return None,{**qa,"reason":"source visit identity changed"}
+    i=ids.index("64")
+    if i<1 or i>=len(ids)-1 or ids[i-1:i+2]!=["72","64","63"]:
+        return None,{**qa,"reason":"source neighbor order changed"}
+    stops={r["stop_id"]:r for r in tables["stops.txt"]}
+    coords={k:Point(metric((float(stops[k]["stop_lon"]),float(stops[k]["stop_lat"])))) for k in ids}
+    line=source_line(tables,"31")
+    before,target,after=[coords[k] for k in ids[i-1:i+2]]
+    qa["old_stop_distance_m"]=round(line.distance(target),2)
+    if line.distance(target)<=50:
+        return None,{**qa,"status":"already_within_50m"}
+    if max(before.distance(line),after.distance(line))>50:
+        return None,{**qa,"reason":"neighboring stops do not provide safe source anchors"}
+    a,b=line.project(before),line.project(after)
+    if not 100<=b-a<=1800:
+        return None,{**qa,"reason":"no unique ordered local source segment"}
+    valid=[];rejections=[]
+    for margin in (30,60,100):
+        lo=max(0,a-margin);hi=min(line.length,b+margin)
+        if lo<=0 or hi>=line.length:
+            continue
+        start,end=line.interpolate(lo),line.interpolate(hi)
+        try:
+            mid=route_in_chunks(gh,[start,before,target,after,end])
+            if max(start.distance(Point(mid.coords[0])),end.distance(Point(mid.coords[-1])))>25:
+                raise ValueError("splice snap gap exceeds 25m")
+            if mid.length>2.2*(hi-lo) or mid.length<0.5*(hi-lo):
+                raise ValueError("implausible local detour length")
+            ordered_progress(mid,[start,before,target,after,end],limit=25)
+            if mid.distance(target)>25:
+                raise ValueError("target boarding point more than 25m from candidate")
+            patch,result=reviewed_splice(tables,pattern,line,lo,hi,mid,
+                "Pinned source route 22 stop 64 validator warning; GraphHopper via existing ordered stops 72,64,63; no new stop or time")
+            patch["source_url"]=SOURCE_URL
+            if result["removed_stop_ids"] or [r["stop_id"] for r in patch["stop_times"]]!=ids:
+                raise ValueError("candidate would remove or reorder an existing stop")
+            apply_reviewed_patterns(tables,{"source_sha256":SOURCE_SHA,"new_stops":[],"patterns":[patch]},SOURCE_SHA)
+            valid.append((mid.length,patch,{**qa,**result,"status":"provisional_preview_candidate_passed",
+                "new_stop_distance_m":round(mid.distance(target),2)}))
+        except (ValueError,RuntimeError) as exc:
+            rejections.append(str(exc))
+    if not valid:
+        return None,{**qa,"reason":"no safe stop-preserving candidate","rejections":rejections}
+    _,patch,qa=min(valid,key=lambda x:x[0])
+    return patch,qa
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=Path("build/october-corridors"))
@@ -456,6 +519,16 @@ def main():
             # Concise log for remote review; not a redistribution of shapes.
             print(json.dumps(qa,ensure_ascii=False),flush=True)
     try:
+        patch,warning_qa=route22_stop64_candidate(tables,gh)
+        if patch:
+            trial={**review,"patterns":review["patterns"]+[patch]}
+            apply_reviewed_patterns(tables,trial,SOURCE_SHA)
+            review=trial
+            already.add(patch["trip_id"])
+    except (ValueError,RuntimeError,KeyError,StopIteration) as exc:
+        warning_qa={"route":"22","trip_id":"TRIP_R31","status":"blocked","reason":str(exc)}
+    print("SOURCE_SHAPE_WARNING_QA",json.dumps(warning_qa,ensure_ascii=False),flush=True)
+    try:
         osm=fetch_osm(query_stops())
         labels,unresolved=geographic_stop_labels(tables,features,osm)
         osm_stop_count=len(osm["elements"])
@@ -480,6 +553,7 @@ def main():
     report={"legal_source":spec["source"],"legal_evidence":spec["evidence"],"profile":profile,
         "legal_routes":sorted({c["route"] for c in spec["cases"] if c["page"]},key=int),
         "audit_cases":len(spec["cases"]),"case_results":results,
+        "source_shape_warning_qa":warning_qa,
         "applied_provisional_patterns":sorted(already),"named_road_features":len(features),
         "osm_stop_query":stop_status,"osm_public_transport_objects":osm_stop_count,
         "geographic_placeholder_labels":len(labels),"unresolved_placeholder_names":len(unresolved),
