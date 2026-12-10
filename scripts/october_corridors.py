@@ -69,7 +69,11 @@ def road_query():
     return f'[out:json][timeout:90];way["highway"]["name"~"{rx}"]({BBOX});out body geom;'
 
 
-def fetch_osm():
+def landmark_query():
+    return f'[out:json][timeout:60];nwr["name"~"[Jj]ord[aá]n.*(9|[Ii][Xx]|[Nn]ovena)|[Vv]ersalles"]({BBOX});out body center;'
+
+
+def fetch_osm(query=None):
     url = os.environ.get("API_OVERPASS","").strip().rstrip("/")
     if not url:
         raise RuntimeError("API_OVERPASS is not configured")
@@ -84,7 +88,7 @@ def fetch_osm():
         raise RuntimeError("Incomplete Cloudflare token")
     if ident:
         headers.update({"CF-Access-Client-Id":ident,"CF-Access-Client-Secret":secret})
-    req=urllib.request.Request(url,data=urllib.parse.urlencode({"data":road_query()}).encode(),headers=headers)
+    req=urllib.request.Request(url,data=urllib.parse.urlencode({"data":query or road_query()}).encode(),headers=headers)
     try:
         with urllib.request.urlopen(req,timeout=130) as res:
             data=json.load(res)
@@ -246,9 +250,171 @@ def extract_candidate(tables,pattern,line,crossing,roads,gh):
                   "calle15_coverage":round(coverage(street,union_road(roads,"calle 15")),3)}
 
 
+def landmark_points(data, pattern):
+    """Read candidate named landmarks, with no arbitrary centroid promoted to a stop."""
+    results=[]
+    for item in data["elements"]:
+        tags=item.get("tags",{})
+        name=tags.get("name","")
+        if not re.search(pattern,norm(name)):
+            continue
+        if not (tags.get("place") or tags.get("landuse") or tags.get("leisure") or tags.get("amenity") or tags.get("boundary")):
+            continue
+        p=item if "lat" in item else item.get("center",{})
+        if "lat" in p and "lon" in p:
+            results.append((name,metric((p["lon"],p["lat"]))))
+    return results
+
+
+def closest_junction_pairs(line, starts, ends, max_distance=45, min_span=200,max_span=4000):
+    """Return geographically plausible source-splice endpoints in source order."""
+    starts=clustered_junctions(starts,line)
+    ends=clustered_junctions(ends,line)
+    found=[]
+    for akey,a in starts:
+        for bkey,b in ends:
+            pa,pb=Point(a),Point(b)
+            if max(line.distance(pa),line.distance(pb))>max_distance:
+                continue
+            da,db=line.project(pa),line.project(pb)
+            if not min_span<=abs(da-db)<=max_span:
+                continue
+            reverse=da>db
+            found.append({"lo":min(da,db),"hi":max(da,db),"start":b if reverse else a,
+                          "end":a if reverse else b,"reverse":reverse,
+                          "source_distances":[round(line.distance(pa),1),round(line.distance(pb),1)]})
+    return found
+
+
+def reviewed_splice(tables,pattern,line,lo,hi,middle,description):
+    """Keep the original stop IDs and source times, and remove only obsolete local visits."""
+    start,end=line.interpolate(lo),line.interpolate(hi)
+    if max(start.distance(Point(middle.coords[0])),end.distance(Point(middle.coords[-1])))>25:
+        raise ValueError("splice endpoint more than 25m from source")
+    combined=LineString(list(substring(line,0,lo).coords)+list(middle.coords)+list(substring(line,hi,line.length).coords))
+    tid=pattern["source_trip_id"]
+    rows=sorted((r for r in tables["stop_times.txt"] if r["trip_id"]==tid),key=lambda r:int(r["stop_sequence"]))
+    kept,removed=[],[]
+    points={s["stop_id"]:Point(metric((float(s["stop_lon"]),float(s["stop_lat"])))) for s in tables["stops.txt"]}
+    for index,row in enumerate(rows):
+        p=points[row["stop_id"]]
+        if p.distance(combined)<=50:
+            kept.append(row)
+        elif index not in (0,len(rows)-1) and lo<=line.project(p)<=hi and p.distance(line)<=50:
+            removed.append(row["stop_id"])
+        else:
+            raise ValueError("unaffected/terminal stop lies more than 50m from candidate")
+    if len(kept)<2:
+        raise ValueError("no valid stop pattern after splice")
+    patch={"trip_id":tid,"expected_shape_id":pattern["source_shape_id"],
+           "expected_stop_ids":[r["stop_id"] for r in rows],
+           "approved":True,"source_url":SOURCE,
+           "review_note":"PROVISIONAL INTERNAL PREVIEW: "+description+"; no new stop IDs or new running times; retained times are provisional.",
+           "shape_lon_lat":[lonlat(p) for p in combined.coords],"stop_times":kept}
+    return patch,{"trip_id":tid,"removed_stop_ids":removed,"retained_visits":len(kept),
+                  "old_segment_m":round(hi-lo,1),"new_segment_m":round(middle.length,1)}
+
+
+def route2_candidates(tables,pattern,line,roads,data,gh):
+    # The announcement specifies Ambalá/Calle 69 -> Jordán etapa 9 ->
+    # Calle 64/Carrera Quinta. A named neighborhood witness must be available;
+    # it is NOT used as a boarding point or arbitrary waypoint.
+    landmarks=landmark_points(data,r"jordan.*(?:\b9\b|\bix\b|novena)")
+    start=intersections(roads,"avenida ambala","calle 69")
+    end=intersections(roads,"calle 64","carrera 5")
+    pairs=closest_junction_pairs(line,start,end,max_distance=60,max_span=3500)
+    report={"trip_id":pattern["source_trip_id"],"ambala_69_junctions":len(start),
+            "calle64_quinta_junctions":len(end),"source_pairs":len(pairs),
+            "jordan9_landmarks":[{"name":n,"osm_lon_lat":lonlat(p)} for n,p in landmarks],
+            "rejections":[]}
+    if not landmarks:
+        report["status"]="blocked: no OSM Jordán 9 witness"
+        return None,report
+    if len(pairs)!=1:
+        report["status"]="blocked: source splice ambiguous or missing"
+        return None,report
+    p=pairs[0]
+    # Require the route to enter the named neighborhood (within 200m of its
+    # mapped representative point) and to follow the specified streets near
+    # their junctions. If the shortest road fails, do not claim a match.
+    lo=max(0,p["lo"]-80);hi=min(line.length,p["hi"]+80)
+    if lo==0 or hi==line.length:
+        report["status"]="blocked: change at terminal"
+        return None,report
+    try:
+        # Enumerate candidate OSM road nodes in neighborhood rather than send
+        # a non-road neighborhood centroid to GraphHopper.
+        nearby=[]
+        for key in ("calle 69","calle 64"):
+            for _,ns,_ in roads.get(key,[]):
+                for _,xy in ns.items():
+                    dist=min(Point(xy).distance(Point(w)) for _,w in landmarks)
+                    if dist<=200 and min(Point(xy).distance(Point(p[k])) for k in ("start","end"))>30:
+                        nearby.append((dist,xy,key))
+        nearby=sorted(nearby)
+        witnesses=[]
+        for _,xy,key in nearby:
+            if all(Point(xy).distance(Point(w))>80 for w in witnesses):
+                witnesses.append(xy)
+            if len(witnesses)>=4:
+                break
+        if not witnesses:
+            raise ValueError("no named-road waypoint near Jordán 9")
+        valid=[]
+        for w in witnesses:
+            try:
+                coords=gh.route([lonlat(line.interpolate(lo).coords[0]),lonlat(p["start"]),lonlat(w),
+                                 lonlat(p["end"]),lonlat(line.interpolate(hi).coords[0])])["coordinates"]
+                middle=LineString([metric(v) for v in coords])
+                via=[Point(p["start"]),Point(w),Point(p["end"])]
+                if any(middle.distance(v)>20 for v in via):
+                    raise ValueError("required via missing")
+                progress=[middle.project(v) for v in via]
+                if not progress[0]<progress[1]<progress[2]:
+                    raise ValueError("required via order incorrect")
+                if middle.length>2.2*(hi-lo):
+                    raise ValueError("excessive detour")
+                if min(middle.distance(Point(w)) for _,w in landmarks)>200:
+                    raise ValueError("Jordán 9 not reached")
+                corridor=substring(middle,progress[0],progress[2])
+                # At least 40m on each named road, not just touching at a junction.
+                if any(coverage(corridor,union_road(roads,key))*corridor.length<40 for key in ("calle 69","calle 64")):
+                    raise ValueError("missing Calle 69 or Calle 64 alignment")
+                patch,qa=reviewed_splice(tables,pattern,line,lo,hi,middle,"official Ambalá/Calle 69–Jordán 9–Calle 64/Carrera Quinta change, OSM witness and GraphHopper")
+                apply_reviewed_patterns(tables,{"source_sha256":SOURCE_SHA,"new_stops":[],"patterns":[patch]},SOURCE_SHA)
+                valid.append((middle.length,patch,qa))
+            except (ValueError,RuntimeError) as exc:
+                report["rejections"].append(str(exc))
+        if not valid:
+            raise ValueError("no candidate met the geometry/stop gates")
+        valid.sort(key=lambda t:t[0])
+        _,patch,qa=valid[0]
+        report.update(status="provisional_preview_candidate_passed",**qa,valid_candidates=len(valid))
+        return patch,report
+    except (ValueError,RuntimeError) as exc:
+        report.update(status="blocked",detail=str(exc))
+        return None,report
+
+
+def route40_diagnostic(pattern,line,roads,data):
+    # Route 40 has two distinct changes. Do not equate a nearest Calle 17
+    # street with an old terminus, nor assume which direction is affected.
+    ferrocarril=union_road(roads,"avenida ferrocarril")
+    fifth=union_road(roads,"carrera 5")
+    starts=intersections(roads,"calle 42","avenida ferrocarril")
+    new=intersections(roads,"calle 42","carrera 5")
+    versalles=landmark_points(data,r"\bversalles\b")
+    return {"trip_id":pattern["source_trip_id"],"calle42_ferrocarril":[{"lon_lat":lonlat(p),"source_distance_m":round(line.distance(Point(p)),1),"source_progress_m":round(line.project(Point(p)),1)} for _,p in starts],
+            "calle42_quinta":[{"lon_lat":lonlat(p),"source_distance_m":round(line.distance(Point(p)),1),"source_progress_m":round(line.project(Point(p)),1)} for _,p in new],
+            "versalles":[{"name":n,"lon_lat":lonlat(p),"source_distance_m":round(line.distance(Point(p)),1),"source_progress_m":round(line.project(Point(p)),1)} for n,p in versalles],
+            "old_calle17_terminal_distance_m":None if union_road(roads,"calle 17").is_empty else round(min(Point(line.coords[0]).distance(union_road(roads,"calle 17")),Point(line.coords[-1]).distance(union_road(roads,"calle 17"))),1),
+            "status":"pending separate Calle 17 removal and verified Versalles reconnection"}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=Path("build/october-corridors"))
+    parser.add_argument("--require-route37",action="store_true",help="Fail if the previously accepted provisional route 37 cannot be regenerated")
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     req=urllib.request.Request(SOURCE_URL,headers=HEADERS)
@@ -259,6 +425,13 @@ def main():
     patterns=manifest(tables,set(ROADS))["patterns"]
     data=fetch_osm()
     roads=road_index(data)
+    if not roads.get("calle 15") or not roads.get("calle 16"):
+        raise RuntimeError("Named-road query did not return usable way geometry")
+    try:
+        landmarks=fetch_osm(landmark_query())
+    except RuntimeError:
+        landmarks={"elements":[]}
+    data={"elements":data["elements"]+landmarks["elements"]}
     report={"source_url":SOURCE,"source_sha256":SOURCE_SHA,"route_corridors":{},
             "route37":{"status":"blocked","detail":"No unique old-direction crossing"},
             "publication_ready":False}
@@ -323,11 +496,30 @@ def main():
             report["route37"]={"status":"blocked","detail":str(exc)}
     else:
         report["route37"]["matching_patterns"]=len(matches37)
+    report["route2"]=[]
+    report["route40"]=[]
+    for p in patterns:
+        line=lines[p["source_trip_id"]]
+        if p["route"]=="2":
+            try:
+                gh=GraphHopper(os.environ["GRAPHHOPPER_URL"],profile=os.getenv("GRAPHHOPPER_PROFILE","bus"))
+                patch,qa=route2_candidates(tables,p,line,roads,data,gh)
+                if patch:
+                    trial={**review,"patterns":review["patterns"]+[patch]}
+                    apply_reviewed_patterns(tables,trial,SOURCE_SHA)
+                    review=trial
+                report["route2"].append(qa)
+            except (ValueError,RuntimeError,KeyError) as exc:
+                report["route2"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
+        elif p["route"]=="40":
+            report["route40"].append(route40_diagnostic(p,line,roads,data))
     report["provisional_pattern_count"]=len(review["patterns"])
     (args.out/"corridor_report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     (args.out/"provisional_pattern_review.json").write_text(json.dumps(review,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False,indent=2))
     print("PROVISIONAL PATTERNS:",len(review["patterns"]))
+    if args.require_route37 and not any(p["trip_id"]=="TRIP_R48" for p in review["patterns"]):
+        raise RuntimeError("Previously passing route 37 candidate could not be regenerated")
 
 
 if __name__=="__main__":
