@@ -1,0 +1,66 @@
+name: Ibagué October corridor batch and route 37 preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/october_corridors.py
+      - tests/test_october_corridors.py
+      - .github/workflows/october-corridors.yml
+permissions:
+  contents: read
+jobs:
+  corridors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      API_OVERPASS: ${{ vars.API_OVERPASS }}
+      GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+      GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+      CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'shapely>=2,<3' 'pyproj>=3.5,<4' 'holidays>=0.50,<1'
+      - name: Test targeted corridor logic
+        run: python -m unittest discover -s tests -p test_october_corridors.py -v
+      - name: Compare original routes to official October named roads
+        run: |
+          echo "::add-mask::$API_OVERPASS"
+          echo "::add-mask::$GRAPHHOPPER_URL"
+          python scripts/october_corridors.py
+      - name: Build private preview with any passing route 37 candidate
+        run: |
+          python scripts/build_gtfs.py --download --start-date 20261210 --days 90 \
+            --pattern-review build/october-corridors/provisional_pattern_review.json \
+            --output build/october-corridors/preview.zip \
+            --report build/october-corridors/generator_report.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate the private preview
+        run: |
+          curl -fL --retry 3 'https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar' -o /tmp/validator.jar
+          echo '19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2  /tmp/validator.jar' | sha256sum -c -
+          java -Xmx2g -jar /tmp/validator.jar -i build/october-corridors/preview.zip -o build/october-corridors/validator
+          python - <<'PY'
+          import json
+          r=json.load(open('build/october-corridors/validator/report.json'))
+          errors=sum(n.get('totalNotices',0) for n in r.get('notices',[]) if n.get('severity')=='ERROR')
+          print('GTFS validation errors:',errors)
+          if errors:
+              raise SystemExit(1)
+          PY
+      - name: Upload QA only, not the upstream-derived preview ZIP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibague-october-corridors-qa
+          path: |
+            build/october-corridors/corridor_report.json
+            build/october-corridors/generator_report.json
+            build/october-corridors/validator/**
+          retention-days: 14
