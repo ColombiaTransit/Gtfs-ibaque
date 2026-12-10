@@ -14,3 +14,13 @@ The new workflow measures named-road proximity for 2, 19, 21, 37, 40 and 50 and 
 | 50 | Return via La Tobogán–Calle 42–Guabinal | Audit road proximity; exact connector pending |
 
 Publication remains blocked by upstream reuse permission and remaining route/stop/variant issues.
+
+## Executed batch result
+
+[Run 48592538210](https://github.com/ColombiaTransit/Gtfs-ibaque/actions/runs/48592538210) passed five corridor tests, the actual organization Overpass/GraphHopper steps, the preview build and MobilityData validation (zero ERROR notices; 30 routes, 926 frequency rows).
+
+Route 37: `TRIP_R48` alone matched the old Calle 16 crossing. Adding the Avenida Quinta alias resolved missing intersection nodes. The new road section follows Calle 15 for 100% of the measured inter-junction interval. Old splice 740.9 m; replacement 1,448.3 m. The 707.4 m increase requires visual review of approach/exit, one-way constraints and provisional running times before public use; a technically valid shape is not proof of optimal alignment. 71 old visits retained; visits 384, 381 and 380 removed only from this pattern, not from shared stops.txt. No new boarding points added. The other direction R47 is unchanged. The private corridor preview applies one provisional pattern; the normal build-preview workflow still uses the empty checked-in review register. No publication or permanent source-derived geometry committed.
+
+The remaining five routes are not changed. Route 2: R3 follows portions of Calle 64 substantially more than R4; proximity alone cannot identify exact Jordán 9 alignment. Route 19: both patterns already touch Pedro Tafur; exact new link still needed. Route 21: the named-road query did not locate Versalles as a road name. Route 40: old R49 touches Ferrocarril, R50 does not come within 50m; separately verify Calle 17. Route 50: old R55 follows much of Guabinal and R56 only a short portion; La Tobogán was not found as a named road. Resolve by neighborhood/landmark geography, not a city-wide reroute.
+
+Status: **one provisional changed pattern in private preview; all other changed corridors still open**.
