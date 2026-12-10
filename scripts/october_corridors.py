@@ -16,6 +16,7 @@ import re
 import unicodedata
 import urllib.parse
 import urllib.request
+import time
 from pathlib import Path
 
 from shapely.geometry import LineString, Point
@@ -89,14 +90,20 @@ def fetch_osm(query=None):
     if ident:
         headers.update({"CF-Access-Client-Id":ident,"CF-Access-Client-Secret":secret})
     req=urllib.request.Request(url,data=urllib.parse.urlencode({"data":query or road_query()}).encode(),headers=headers)
-    try:
-        with urllib.request.urlopen(req,timeout=130) as res:
-            data=json.load(res)
-    except Exception as exc:
-        raise RuntimeError("Organization Overpass query failed; endpoint hidden") from None
-    if "remark" in data or not isinstance(data.get("elements"),list):
-        raise RuntimeError("Overpass did not provide complete road inventory")
-    return data
+    reason="unknown"
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=130) as res:
+                data=json.load(res)
+            if "remark" not in data and isinstance(data.get("elements"),list):
+                return data
+            reason="incomplete inventory"
+        except Exception as exc:
+            # Do not expose URL, credentials or body in CI logs.
+            reason=f"HTTP {exc.code}" if hasattr(exc,"code") else type(exc).__name__
+        if attempt<2:
+            time.sleep(3*(attempt+1))
+    raise RuntimeError(f"Organization Overpass query failed after 3 attempts ({reason}); endpoint hidden")
 
 
 def metric(xy):
