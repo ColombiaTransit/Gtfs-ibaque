@@ -372,6 +372,7 @@ def build(source: dict[str, list[dict]], legal: list[dict], start: dt.date, days
         "feed_info.txt": csv_bytes([{
             "feed_publisher_name": "ColombiaTransit (unpublished research preview)",
             "feed_publisher_url": "https://github.com/ColombiaTransit/Gtfs-ibaque",
+            "feed_contact_url": "https://github.com/ColombiaTransit/Gtfs-ibaque/issues",
             "feed_lang": "es", "feed_start_date": start.strftime("%Y%m%d"),
             "feed_end_date": (start + dt.timedelta(days=days - 1)).strftime("%Y%m%d"),
             "feed_version": "research-preview-" + start.strftime("%Y%m%d"),
