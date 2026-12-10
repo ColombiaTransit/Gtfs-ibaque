@@ -23,6 +23,9 @@ Agradecería, de estar disponible, el archivo original en CSV, Excel, GeoJSON, G
 5. Fecha de actualización del registro y cambios desde septiembre/octubre de 2026.
 6. Si existen, los anexos técnicos, planos de localización, actas de instalación y recibo de la red de paraderos del contrato 037 de 2025.
 7. Condiciones de uso, atribución y eventual publicación de estos datos en una alimentación abierta GTFS.
+8. Confirmación expresa de las condiciones de reutilización, modificación y redistribución pública de la GTFS del Observatorio de Movilidad y Transporte de la Universidad de Ibagué (https://github.com/omtu-unibague/gtfs-ibague), o un enlace a una versión oficial actualizada con licencia explícita.
+9. Geometrías y secuencias de paraderos por sentido para las 15 rutas modificadas en el artículo primero de la Resolución 005549 de 2026, incluidas las rutas 4/7 y 53; confirmar las rutas independientes 4 y 39 y los horarios, paraderos y sentidos de los alimentadores Chucuní, Llanos del Combeima, San Bernardo y Los Túneles.
+10. Confirmación de las condiciones actuales de operación de los ramales Cay (35), Juntas (48), Caiké (28), desvío de plaza de la 21 (29) y terminales provisionales La Pradera/Arboleda (19) y Alminar Samoa/El Rodadero (53); copias de las resoluciones 00197 de abril de 2024 y 1595 de marzo de 2026, en particular las franjas HP, HV y NOC vigentes.
 
 Para facilitar la localización de la información, ya contamos con la GTFS publicada por el Observatorio de Movilidad y Transporte de la Universidad de Ibagué, que contiene 1.153 registros de parada, de los cuales 78 tienen nombres provisionales y otros presentan identificadores repetidos. Buscamos contrastarla con el inventario oficial sin atribuir a TransMusical errores o datos que no han sido confirmados.
 

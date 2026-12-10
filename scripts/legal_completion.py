@@ -319,7 +319,7 @@ def choose_route(tables,pattern,line,roads,case,gh):
                 old_progress=ordered_progress(original,witness)
                 old_ratios=[coverage(substring(original,old_progress[2*i],old_progress[2*i+1]),unions[key])
                             for i,key in enumerate(keys) if old_progress[2*i+1]-old_progress[2*i]>=30]
-                if old_ratios and min(old_ratios)>=0.85:
+                if len(old_ratios)==len(keys) and min(old_ratios)>=0.85:
                     return None,{**qa,"status":"source_already_matches_legal_subsequence",
                                  "old_street_coverage":[round(r,3) for r in old_ratios]}
             except ValueError:
