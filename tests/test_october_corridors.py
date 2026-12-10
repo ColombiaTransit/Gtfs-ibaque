@@ -64,3 +64,8 @@ class CorridorTests(unittest.TestCase):
         self.assertTrue(matches("Vía al Aeropuerto","via aeropuerto"))
         self.assertTrue(matches("Calle 145 Variante","calle 145"))
         self.assertFalse(matches("Calle 145A","calle 145"))
+
+    def test_legal_street_aliases(self):
+        self.assertTrue(matches("Carrera 2 A Versalles","carrera 2a"))
+        self.assertTrue(matches("Av. Santa Elena","avenida santa helena"))
+        self.assertFalse(matches("Carrera 2","carrera 2a"))

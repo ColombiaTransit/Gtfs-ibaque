@@ -29,10 +29,10 @@ SOURCE = "https://www.ibague.gov.co/portal/noticias/23334-este-lunes-cambiaran-l
 ROADS = {
     "2": ("avenida ambala", "calle 69", "calle 64", "carrera 5"),
     "19": ("avenida pedro tafur", "calle 145", "via aeropuerto"),
-    "21": ("carrera 5", "versalles"),
+    "21": ("carrera 5", "carrera 2a", "calle 46", "versalles"),
     "37": ("calle 15", "calle 16", "carrera 1", "carrera 5"),
     "40": ("calle 17", "calle 42", "carrera 5", "avenida ferrocarril"),
-    "50": ("calle 42", "avenida guabinal", "tobogan"),
+    "50": ("avenida santa helena", "calle 42", "carrera 6", "calle 44", "avenida guabinal", "tobogan"),
 }
 # Search only a city-sized bbox around the existing urban routes.
 BBOX = "4.375,-75.275,4.478,-75.13"
@@ -60,6 +60,10 @@ def matches(name, road):
         return n in ("via aeropuerto","via al aeropuerto","avenida aeropuerto","avenida al aeropuerto","via aeropuerto perales","via al aeropuerto perales","aeropuerto")
     if road=="calle 145":
         return n in ("calle 145","calle 145 variante","variante calle 145")
+    if road=="carrera 2a":
+        return n in ("carrera 2a","carrera 2 a","carrera 2a versalles","carrera 2 a versalles")
+    if road=="avenida santa helena":
+        return n in ("avenida santa helena","avenida santa elena","santa helena","santa elena")
     if road.startswith("avenida "):
         return n in (road,road.removeprefix("avenida "))
     if road.startswith("carrera "):
@@ -651,7 +655,7 @@ def main():
             report["route37"]={"status":"blocked","detail":str(exc)}
     else:
         report["route37"]["matching_patterns"]=len(matches37)
-    from legal_corridor_batch import route19_candidate, remaining_landmark_evidence
+    from legal_corridor_batch import route19_candidate, remaining_landmark_evidence, legal_chain_candidate
     report["route19"]=[]
     report["route21"]=[]
     report["route50"]=[]
@@ -671,7 +675,16 @@ def main():
             except (ValueError,RuntimeError,KeyError) as exc:
                 report["route19"].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
         elif p["route"] in ("21","50"):
-            report["route"+p["route"]].append(remaining_landmark_evidence(tables,p,line,roads,data))
+            try:
+                gh=GraphHopper(os.environ["GRAPHHOPPER_URL"],profile=os.getenv("GRAPHHOPPER_PROFILE","bus"))
+                patch,qa=legal_chain_candidate(tables,p,line,roads,data,gh)
+                if patch:
+                    trial={**review,"patterns":review["patterns"]+[patch]}
+                    apply_reviewed_patterns(tables,trial,SOURCE_SHA)
+                    review=trial
+                report["route"+p["route"]].append(qa)
+            except (ValueError,RuntimeError,KeyError) as exc:
+                report["route"+p["route"]].append({"trip_id":p["source_trip_id"],"status":"blocked","detail":str(exc)})
         elif p["route"]=="2":
             # Parked until the exact legal street sequence is available.
             report["route2"].append({"trip_id":p["source_trip_id"],"status":"parked: source 576–634m from new roundabout"})
