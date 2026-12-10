@@ -1,0 +1,5 @@
+# Article 1 and route 19/21/50 work
+
+Official source: Resolución 005549 (9 Oct 2026), same SHA256 as the verified frequency table. Article 1 contains street sequences; it is stronger evidence than the press notice and map summaries. Page 5 includes the Arboleda–Calle 145–airport road–Pedro Tafur sequence and the local return details. Extract pages 2–8 from the exact pinned PDF; if scanned, label OCR unreviewed and retain PDF for verification. The legal list also mentions route 53, which remains a separate scope discrepancy to reconcile.
+
+Route 19: try only airport-road segment between legally named junctions, require actual OSM topology, direction-specific source splice, road coverage and stop checks. If original already follows the named corridor, leave it unchanged. No new stops or running times invented. Routes 21 and 50: locate pools, Versalles and Tobogán and their relationship to source stop visits; obtain exact legal street sequence before routing. Route 50 return only. Routes 2 and 40 deliberately parked; previous failed attempts no longer consume GraphHopper calls in every preview. Route 37 still required. No public release or license change.
