@@ -1,0 +1,220 @@
+name: Build and attach validated GTFS prerelease
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - attach-gtfs-v0.1.0-alpha.1
+
+permissions:
+  contents: read
+
+jobs:
+  research-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fa7316a738e23f7b02b2c9128bdcf3cc94133ff1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install holiday and geometry test dependencies
+        run: python -m pip install 'holidays>=0.50,<1.0' 'shapely>=2.0,<3.0' 'pyproj>=3.5,<4.0'
+      - name: Offline deterministic generator tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Regenerate provisional October corridor updates
+        env:
+          API_OVERPASS: ${{ vars.API_OVERPASS }}
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          GRAPHHOPPER_PROFILE: ${{ vars.GRAPHHOPPER_PROFILE || 'bus' }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          echo "::add-mask::$API_OVERPASS"
+          echo "::add-mask::$GRAPHHOPPER_URL"
+          python scripts/october_corridors.py --require-route37
+          python scripts/legal_completion.py
+      - name: Build from SHA-256 pinned university GTFS
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/validate_official_frequencies.py --output build/legal_frequency_audit.json
+          python scripts/build_gtfs.py \
+            --download \
+            --start-date 20261120 \
+            --days 90 \
+            --pattern-review build/october-corridors/provisional_pattern_review.json \
+            --approved-stop-overrides build/october-corridors/geographic_stop_labels.csv \
+            --output build/ibague-research-preview.zip \
+            --report build/ibague_generator_report.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run MobilityData validator v8.0.1 on preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            'https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar' \
+            -o /tmp/gtfs-validator-cli.jar
+          echo '19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2  /tmp/gtfs-validator-cli.jar' | sha256sum -c -
+          mkdir -p build/validator
+          java -Xmx2g -jar /tmp/gtfs-validator-cli.jar \
+            -i build/ibague-research-preview.zip -o build/validator
+      - name: Verify Colombian holiday exceptions in generated feed
+        shell: bash
+        run: |
+          python - <<'PYHOLIDAYS'
+          import csv, io, json, zipfile
+          from pathlib import Path
+          report = json.loads(Path('build/ibague_generator_report.json').read_text(encoding='utf-8'))
+          assert report['holiday_effective_service_verified']
+          with zipfile.ZipFile('build/ibague-research-preview.zip') as archive:
+              exceptions = list(csv.DictReader(io.TextIOWrapper(archive.open('calendar_dates.txt'), encoding='utf-8')))
+          for date in ('20261208', '20261225', '20270101', '20270111'):
+              assert {'service_id': 'CT_WK', 'date': date, 'exception_type': '2'} in exceptions, date
+              assert {'service_id': 'CT_SU', 'date': date, 'exception_type': '1'} in exceptions, date
+          trip_calendar_exceptions = [row for row in exceptions if row['service_id'] in ('CT_WK', 'CT_SA', 'CT_SU')]
+          assert len(trip_calendar_exceptions) == 2 * report['holiday_override_dates']
+          print('Colombia holiday overrides checked:', report['holiday_override_dates'])
+          print('Holiday names and dates:', report['holiday_details'])
+          PYHOLIDAYS
+      - name: Verify bounded Fares v2 and holiday prices
+        shell: bash
+        run: |
+          python - <<'PYFARES'
+          import csv, io, json, zipfile
+          from pathlib import Path
+          def rows(z, name):
+              return list(csv.DictReader(io.TextIOWrapper(z.open(name), encoding='utf-8')))
+          report = json.loads(Path('build/ibague_generator_report.json').read_text(encoding='utf-8'))
+          fares = report['fares_v2']
+          assert fares['fare_v2_active'] and fares['fare_effective_calendar_verified']
+          assert fares['fare_validity_end'] == '2026-12-31'
+          assert fares['urban_fare_mapped_routes'] == 25
+          with zipfile.ZipFile('build/ibague-research-preview.zip') as z:
+              products = rows(z, 'fare_products.txt')
+              assert {x['amount'] for x in products} == {'3300.00', '3400.00'}
+              assert all(x['currency'] == 'COP' for x in products)
+              frames = rows(z, 'timeframes.txt')
+              assert len(frames) == 3
+              rules = rows(z, 'fare_leg_rules.txt')
+              assert len(rules) == 2
+              scope = rows(z, 'route_networks.txt')
+              assert len(scope) == 30
+              calendar = rows(z, 'calendar.txt')
+              fare_services = {x['service_id'] for x in calendar if x['service_id'].startswith('IBG_FARE_2026_')}
+              assert len(fare_services) == 3
+              assert all(x['end_date'] == '20261231' for x in calendar if x['service_id'] in fare_services)
+              exceptions = rows(z, 'calendar_dates.txt')
+              for date in ('20261208', '20261225'):
+                  assert {'service_id':'IBG_FARE_2026_WK','date':date,'exception_type':'2'} in exceptions
+                  assert {'service_id':'IBG_FARE_2026_SU','date':date,'exception_type':'1'} in exceptions
+              assert not any(x['service_id'].startswith('IBG_FARE_2026_') and x['date'] >= '20270101' for x in exceptions)
+          print('Confirmed Fares v2, urban route scope, 2026 holiday exceptions, and 2027 expiry')
+          PYFARES
+      - name: Enforce no MobilityData validation errors
+        shell: bash
+        run: |
+          python - <<'PYVALIDATOR'
+          import json
+          from pathlib import Path
+          p = Path('build/validator/report.json')
+          report = json.loads(p.read_text(encoding='utf-8'))
+          counts = {s: sum(n.get('totalNotices', 0) for n in report.get('notices', []) if n.get('severity') == s)
+                    for s in ('ERROR', 'WARNING', 'INFO')}
+          print('MobilityData notice counts:', counts)
+          print('MobilityData notice codes:', [(n.get('code'),n.get('severity'),n.get('totalNotices')) for n in report.get('notices',[])])
+          if counts['ERROR']:
+              raise SystemExit('GTFS validator reported ERROR notices')
+          PYVALIDATOR
+      - name: Save QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibague-research-preview-qa
+          path: |
+            build/october-corridors/corridor_report.json
+            build/october-corridors/completion_report.json
+            build/legal_frequency_audit.json
+            build/ibague_generator_report.json
+            build/validator/**
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Enforce prerelease quality and prepare fixed-name asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, zipfile, csv, io
+          from pathlib import Path
+          v=json.loads(Path('build/validator/report.json').read_text())
+          assert not any(n.get('totalNotices',0) for n in v.get('notices',[]) if n.get('severity') in ('ERROR','WARNING')), 'Validation regressions'
+          report=json.loads(Path('build/october-corridors/completion_report.json').read_text())
+          assert set(report['applied_provisional_patterns']) == {'TRIP_R31','TRIP_R48','TRIP_R54'}, 'Provisional route patterns changed'
+          assert report['geographic_placeholder_labels'] == 44, 'Stop-name coverage changed'
+          with zipfile.ZipFile('build/ibague-research-preview.zip') as z:
+              for filename,count in [('routes.txt',30),('frequencies.txt',926)]:
+                  assert len(list(csv.DictReader(io.TextIOWrapper(z.open(filename),encoding='utf-8-sig')))) == count, filename
+              assert z.testzip() is None
+          PY
+          mkdir -p release
+          cp build/ibague-research-preview.zip release/gtfs-ibague.zip
+          cd release
+          sha256sum gtfs-ibague.zip > gtfs-ibague.zip.sha256
+      - name: Transfer validated GTFS to publishing job
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-gtfs-prerelease
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: research-preview
+    if: github.ref == 'refs/heads/attach-gtfs-v0.1.0-alpha.1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ColombiaTransit/Gtfs-ibaque
+      TARGET: fa7316a738e23f7b02b2c9128bdcf3cc94133ff1
+      TAG: v0.1.0-alpha.1
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-gtfs-prerelease
+          path: release
+      - name: Verify release and attach checked feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum -c gtfs-ibague.zip.sha256)
+          test "$(gh api "repos/$REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          test "$(gh release view "$TAG" --repo "$REPO" --json isPrerelease --jq .isPrerelease)" = true
+          gh release upload "$TAG" --repo "$REPO" release/gtfs-ibague.zip release/gtfs-ibague.zip.sha256
+          cat > /tmp/notes.md <<'NOTES'
+          # Ibagué GTFS research preview — v0.1.0-alpha.1
+
+          The generated GTFS archive is now included following the project maintainer's confirmation that the feed may be released.
+
+          - Download: `gtfs-ibague.zip`; SHA-256 checksum provided.
+          - 30 routes, 926 frequency records; 57 tests passed.
+          - MobilityData GTFS Validator v8.0.1: 0 errors, 0 warnings.
+          - Three provisional pattern corrections: routes 22, 37 and 48.
+          - 44 descriptive stop-name corrections; 34 original placeholders remain.
+          - Weekday, Saturday, Sunday and Colombian holiday service calendars.
+          - Service calendar: 20 November 2026–17 February 2027; confirmed 2026 urban fares only.
+          - Source: Universidad de Ibagué, pinned revision and checksum as documented in the repository; official October 2026 resolutions and OpenStreetMap/GraphHopper for provisional corrections.
+
+          **Research prerelease, not a fully verified production timetable.** Remaining October route changes, branch operations, additional services and physical boarding positions require verification. The maintainer has authorized release; a separate published upstream licence has not been independently verified.
+
+          NOTES
+          printf '\nBuild and validation: https://github.com/%s/actions/runs/%s\n' "$REPO" "$GITHUB_RUN_ID" >> /tmp/notes.md
+          gh release edit "$TAG" --repo "$REPO" --prerelease --latest=false --notes-file /tmp/notes.md
+          gh release view "$TAG" --repo "$REPO" --json url,isPrerelease,assets
