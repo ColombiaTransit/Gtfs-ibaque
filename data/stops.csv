@@ -1,0 +1,1114 @@
+stop_id,stop_code,stop_name,lat,lon
+1,1150,Carrera 38 Sur con Calle 19,4.412944,-75.263952
+2,1149,Carrera 38 Sur con Calle 18A,4.413193,-75.264319
+3,1056,Calle 18 Sur con Carrera 38 Sur,4.413931,-75.264696
+4,1001,Calle 18 Sur con Carrera 35B Sur,4.415112,-75.263114
+5,752,Carrera 3 con Transversal 3,4.431643,-75.207165
+6,965,Carrera 3 con Calle 44,4.430897,-75.208876
+7,402,Carrera 7 con Calle 23A,4.443054,-75.228193
+8,887,Carrera 7 con Calle 22,4.443475,-75.229567
+9,404,Carrera 7 con Calle 22,4.443620,-75.230181
+10,406,Carrera 7 con Diagonal 19,4.443861,-75.231894
+11,44,Avenida Mirolindo con Carrera 20 Sur,4.415344,-75.174559
+12,40,Avenida Mirolindo con Calle 103,4.412317,-75.172053
+13,38,Avenida Mirolindo con Calle 109,4.410693,-75.170011
+14,34,Avenida Mirolindo con Calle 115,4.408025,-75.166679
+15,24,Avenida Mirolindo con Calle 135,4.404093,-75.155072
+16,203,Avenida Mirolindo con Calle 135,4.403570,-75.153784
+17,23,Avenida Mirolindo con Calle 135,4.403228,-75.153993
+18,21,Avenida Mirolindo - Barrio Terrazas del campestre,4.401592,-75.150586
+19,998,Avenida Mirolindo con Calle 44,4.429595,-75.208077
+20,997,Avenida Mirolindo con Calle 44,4.429771,-75.208004
+21,69,Avenida Mirolindo con Calle 46A,4.428600,-75.206413
+22,67,Avenida Mirolindo con Calle 54,4.427948,-75.204412
+23,201,Avenida Mirolindo con Calle 86,4.421135,-75.183836
+24,462,Avenida Mirolindo con Calle 88,4.420037,-75.181783
+25,963,Avenida Mirolindo con Calle 97,4.416444,-75.176027
+26,615,Avenida Mirolindo con Calle 100,4.414283,-75.173809
+27,43,Avenida Mirolindo con Calle 103,4.412163,-75.172164
+28,30,Calle 123 con Avenida Mirolindo,4.404674,-75.162076
+29,29,Avenida Mirolindo con Transversal 19A Sur,4.404270,-75.159558
+30,25,Avenida Mirolindo con Calle 129,4.404068,-75.155656
+31,211,Avenida Mirolindo con Calle 135,4.402318,-75.152437
+32,990,Avenida Mirolindo con Carrera 21 Sur,4.400789,-75.147113
+33,991,Avenida Mirolindo con Carrera 21 Sur,4.400456,-75.147150
+34,33,Avenida Mirolindo con Calle 116,4.406900,-75.165800
+35,18,Avenida Picaleña con Calle 146,4.399580,-75.144970
+36,17,Avenida Picaleña con Calle 146,4.399795,-75.144773
+37,15,Barrio Los Túneles,4.414081,-75.268753
+38,14,Barrio Los Túneles,4.413362,-75.268325
+39,22,Calle 58 con Avenida Mirolindo,4.428446,-75.202075
+40,35,Calle 58 con Carrera 6A Sur,4.429049,-75.201977
+41,379,Carrera 3 con Calle 60,4.434058,-75.201941
+42,1131,Carrera 5 Sur con Calle 59A,4.430774,-75.200055
+43,1130,Carrera 5 Sur con Calle 59,4.430736,-75.201461
+44,537,Carrera 2 con Carrera 2A,4.453115,-75.251462
+45,557,Carrera 2 con Calle 4 Oeste,4.452534,-75.251312
+57,455,Calle 103 con Avenida Carrera 5,4.444056,-75.172595
+60,563,Calle 103 con Carrera 8,4.445131,-75.173211
+62,66,Calle 161 con Carrera 8G,4.452050,-75.132042
+63,64,Carrera 8F con Calle 160,4.451711,-75.132428
+64,63,Carrera 8F con Calle 158A,4.451284,-75.133558
+65,178,Calle 165 con Carrera 9,4.454827,-75.128820
+66,176,Carrera 8I Bis con Calle 164A,4.453892,-75.128736
+67,74,Carrera 8I Bis con Calle 163B,4.453643,-75.129646
+68,71,Calle 163B con Carrera 8H,4.452978,-75.129724
+69,180,Calle 163B con Carrera 8G,4.452581,-75.129540
+70,68,Carrera 8F con Calle 161A,4.452069,-75.131088
+71,179,Carrera 8F con Calle 161A,4.451991,-75.131639
+72,57,Carrera 8F con Calle 156,4.450400,-75.135869
+74,213,Calle 156A con Carrera 8J Bis,4.452541,-75.136036
+75,214,Calle 156A con Carrera 9,4.453131,-75.136203
+76,197,Calle 161A con Carrera 8J Bis,4.453633,-75.131605
+77,206,Carrera 8D con Calle 158,4.450242,-75.133706
+78,209,Calle 157 con Carrera 8G,4.451179,-75.134971
+79,204,Calle 161 con Carrera 8D,4.451102,-75.131862
+80,210,Calle 156A con Calle 8J,4.452259,-75.135567
+81,205,Carrera 8D con Calle 158A,4.450534,-75.132925
+82,200,Calle 161 con Carrera 8I Bis,4.453155,-75.131975
+83,198,Calle 161A con Carrera 8J,4.453378,-75.131581
+84,60,Calle 157 con Carrera 8E,4.450408,-75.134687
+85,177,Calle 165 con Carrera 9,4.454642,-75.128789
+86,62,Carrera 8F con Calle 157A,4.450938,-75.134467
+87,638,Calle 28 con Avenida Carrera 5,4.439646,-75.224464
+88,637,Calle 24 con Carrera 4H,4.439884,-75.228453
+89,705,Carrera 4H Bis con Calle 28,4.438788,-75.224386
+90,702,Calle 23 con Carrera 4B,4.439443,-75.229749
+91,706,Calle 29 con Carrera 4I,4.438844,-75.223527
+92,701,Calle 23 con Carrera 4B,4.438814,-75.230156
+93,622,Calle 25 con Avenida Carrera 5,4.439855,-75.227484
+94,,Avenida Mirolindo - Barrio Villa Café,4.426283,-75.191838
+95,,Avenida Mirolindo - Barrio Villa Café,4.423983,-75.187807
+99,,Avenida Mirolindo con Calle 69,4.427166,-75.194580
+101,,Avenida Mirolindo con Calle 60,4.427842,-75.198634
+103,,Avenida Mirolindo con Calle 58,4.427955,-75.201162
+110,,Vía a Ibagué - Sector Potrerito,4.406070,-75.179177
+113,185,Carrera 8I con Calle 147,4.449636,-75.143286
+114,186,Carrera 8I con Calle 146,4.449403,-75.144084
+115,184,Carrera 8I con Calle 145,4.449132,-75.144812
+120,181,Calle 145 con Carrera 8D,4.447548,-75.144276
+121,617,Calle 115 con Carrera 9,4.446898,-75.164777
+122,199,Calle 111 con Avenida Carrera 8,4.446333,-75.166691
+123,506,Calle 123 con Carrera 9,4.446804,-75.159766
+124,548,Calle 123 con Avenida Carrera 8,4.446393,-75.159700
+125,,Carrera 9 con Calle 147,4.451419,-75.142889
+126,,Carrera 9 con Calle 146A,4.450969,-75.144018
+127,,Calle 145 con Carrera 9,4.450313,-75.145146
+128,,Calle 143 con Carrera 9,4.449921,-75.146184
+129,,Carrera 9 con Calle 141A,4.449907,-75.147652
+130,,Carrera 9 con Calle 139,4.449748,-75.149567
+131,,Carrera 9 con Calle 137A,4.449555,-75.150617
+132,,Carrera 9 con Calle 135,4.449337,-75.152038
+133,,Carrera 9 con Calle 133,4.449148,-75.153200
+134,,Carrera 9 con Calle 131A,4.448806,-75.154268
+135,,Carrera 9 con Calle 129,4.448313,-75.156159
+136,,Calle 125 con Carrera 9,4.447635,-75.158682
+137,,Carrera 9 con Calle 127,4.447983,-75.157608
+138,,Carrera 9 con Calle 122,4.446978,-75.161052
+139,,Calle 123 con Carrera 9,4.447325,-75.159755
+140,,Calle 120 con Carrera 9,4.447013,-75.162300
+148,,Carrera 18A con Calle 115,4.453217,-75.165328
+149,,Calle 119 con Carrera 18,4.452942,-75.164364
+150,,Diagonal 119 con Calle 119,4.451861,-75.163860
+151,,Calle 121 con Carrera 16,4.450950,-75.163080
+152,,Calle 121 con Carrera 13A,4.449922,-75.162304
+153,,Calle 120 con Carrera 12A,4.449039,-75.162416
+154,,Calle 120 con Carrera 10B,4.448040,-75.162256
+155,,Carrera 9 con Calle 119,4.447015,-75.163174
+156,,Calle 115 con Carrera 9,4.447079,-75.164698
+157,,Carrera 9 con Calle 111,4.446863,-75.166647
+158,,Carrera 9 con Calle 106A,4.446438,-75.169866
+159,,Carrera 9 con Calle 106A,4.446215,-75.169985
+160,,Carrera 9 con Calle 110,4.446539,-75.167667
+161,,Carrera 9 con Calle 110,4.446324,-75.167604
+162,,Calle 111 con Carrera 9,4.446631,-75.166583
+164,,Carrera 9 con Calle 119,4.446755,-75.163165
+165,,Carrera 9 con Calle 120,4.446711,-75.162116
+166,,Carrera 9 con Calle 122,4.446784,-75.160972
+167,,Calle 123 con Carrera 9,4.447096,-75.159587
+168,,Carrera 9 con Calle 125,4.447389,-75.158589
+169,,Calle 127 con Carrera 9,4.447667,-75.157485
+170,,Carrera 9 con Calle 129,4.448035,-75.156112
+171,,Calle 131A con Carrera 8E Bis,4.448528,-75.154211
+172,,Calle 133 con Carrera 9,4.448840,-75.153098
+173,,Carrera 9 con Calle 135,4.449009,-75.151967
+174,,Carrera 9 con Calle 137A,4.449251,-75.150593
+175,,Calle 139 con Carrera 9,4.449378,-75.149464
+176,,Carrera 9 con Calle 141A,4.449630,-75.147643
+177,,Carrera 9 con Calle 143,4.449604,-75.146329
+178,,Calle 144 con Carrera 9,4.449899,-75.145419
+179,,Calle 145 con Carrera 9,4.450107,-75.144982
+180,,Carrera 9 con Calle 146,4.450628,-75.143921
+181,,Carrera 9 con Calle 147,4.451172,-75.142837
+183,,Calle 147 con Carrera 8K,4.450464,-75.143188
+184,,Carrera 9 con Calle 152,4.451885,-75.141219
+185,,Carrera 9 con Calle 152,4.451614,-75.141084
+186,,Carrera 9 con Calle 153,4.452720,-75.139028
+187,,Carrera 9 con Calle 153,4.452376,-75.138863
+188,,Carrera 9 con Calle 156A,4.453481,-75.136714
+189,,Carrera 9 con Calle 156A,4.453123,-75.136632
+190,,Carrera 9 con Calle 158A,4.454100,-75.134658
+191,,Calle 158A con Carrera 9,4.453797,-75.134549
+192,,Carrera 9 con Calle 160A,4.454468,-75.133021
+193,,Calle 160A con Carrera 9,4.454190,-75.133016
+194,,Carrera 9 con Calle 161A,4.454266,-75.131582
+195,,Carrera 9 con Diagonal 161A,4.454036,-75.131321
+196,,Carrera 9 con Calle 163A,4.454484,-75.129940
+197,,Carrera 9 con Calle 163A,4.454236,-75.129780
+198,,Carrera 9 con Calle 165,4.455629,-75.128048
+199,,Carrera 9 con Calle 165,4.455382,-75.127928
+200,,Carrera 9 con Vía San Bernardo,4.456790,-75.125514
+201,,Barrio El Salado,4.456541,-75.125660
+202,,Carrera 8I con Calle 166,4.454647,-75.126583
+203,,Carrera 8I con Calle 166,4.454350,-75.126494
+204,,Carrera 8I con Calle 166,4.454243,-75.127828
+206,731,Carrera 8 con Calle 44,4.439986,-75.210433
+207,730,Carrera 8A con Calle 42,4.440580,-75.210862
+208,732,Calle 40 con Carrera 7C,4.439576,-75.212142
+209,751,Carrera 8 con Calle 53,4.439768,-75.205797
+210,748,Calle 51 con Carrera 8B,4.440543,-75.206625
+211,750,Carrera 8 con Calle 50,4.439887,-75.207691
+212,747,Carrera 8A con Calle 47,4.440460,-75.208604
+213,749,Carrera 8 con Calle 47,4.439920,-75.208488
+214,619,Carrera 8 con Calle 42,4.440028,-75.211269
+215,734,Calle 40 con Carrera 7A,4.438701,-75.212424
+216,735,Calle 40 con Carrera 6B,4.437624,-75.213093
+217,733,Calle 40 con Carrera 7C,4.439707,-75.212199
+218,825,Carrera 8 con Calle 46,4.439951,-75.209352
+219,822,Carrera 8A con Calle 44,4.440528,-75.209874
+220,737,Calle 42 con Carrera 4I,4.434706,-75.212788
+221,736,Calle 42 con Carrera 4H,4.434680,-75.212938
+222,938,Calle 42 con Carrera 4E,4.433088,-75.213813
+223,739,Calle 42 con Carrera 4D,4.432794,-75.214126
+224,1128,Calle 42 con Carrera 4A,4.431284,-75.214045
+225,1129,Calle 42 con Carrera 4A,4.431102,-75.214113
+227,921,Calle 25 con Carrera 2,4.435184,-75.230214
+228,919,Carrera 1A con Calle 27,4.433192,-75.228574
+230,917,Carrera 1A con Calle 26,4.434272,-75.230056
+234,589,Carrera 1A con Calle 24,4.435011,-75.231026
+235,606,Carrera 1A con Calle 27,4.433670,-75.229258
+236,655,Carrera 2 con Calle 23,4.436402,-75.231321
+238,657,Calle 25 con Avenida del Ferrocarril,4.436541,-75.229297
+239,660,Calle 25 con Carrera 1A,4.434507,-75.230696
+243,574,Calle 3 con Carrera 13A,4.455329,-75.243340
+245,485,Calle 6 con Carrera 11A,4.451790,-75.242143
+247,412,Calle 5 con Carrera 12,4.453254,-75.242553
+248,642,Calle 5 con Carrera 12A,4.454042,-75.242039
+250,572,Calle 3 con Carrera 12A,4.454926,-75.243652
+251,576,Calle 3 con Carrera 14A,4.455983,-75.242995
+253,189,Carrera 12 con Calle 2,4.454871,-75.244509
+255,515,Carrera 13 con Calle 5A,4.454122,-75.241682
+256,528,Calle 12 con Carrera 8,4.447810,-75.238674
+257,463,Calle 15 con Carrera 10C,4.449468,-75.234874
+258,505,Calle 4 con Carrera 11A,4.453110,-75.244398
+263,512,Carrera 13 con Calle 4,4.454686,-75.242541
+266,517,Carrera 13 con Calle 8,4.452884,-75.240402
+268,520,Carrera 11A con Calle 10,4.450947,-75.239699
+271,527,Calle 12 con Carrera 9,4.447998,-75.238421
+272,529,Calle 12 con Carrera 10,4.448627,-75.238025
+273,530,Calle 12 con Carrera 9,4.448467,-75.238154
+274,531,Calle 13 con Carrera 10B,4.449862,-75.236997
+275,532,Calle 13 con Carrera 10B,4.449647,-75.237067
+276,535,Carrera 14 con Calle 14B,4.453015,-75.235807
+277,536,Calle 14B con Carrera 14,4.452858,-75.236054
+278,540,Calle 17 con Carrera 20A,4.457656,-75.234861
+279,541,Calle 17 con Carrera 19,4.456952,-75.234554
+280,542,Calle 17 con Carrera 18,4.456080,-75.234848
+281,543,Calle 17 con Carrera 17,4.455800,-75.234601
+282,544,Calle 15 con Carrera 17,4.455342,-75.235178
+283,546,Calle 15 con Carrera 15,4.453707,-75.235103
+284,547,Calle 15 con Carrera 15,4.454454,-75.234898
+285,550,Calle 16A con Carrera 10D,4.449945,-75.233871
+286,552,Calle 16A con Carrera 10B,4.448520,-75.233692
+288,555,Carrera 9 con Calle 16A,4.446515,-75.233893
+291,13,Calle 14A con Carrera 10 Sur,4.436116,-75.244987
+292,575,Carrera 10D Sur con Calle 16,4.434328,-75.244598
+293,580,Carrera 11 Sur con Avenida Ricaurte,4.433088,-75.243855
+294,453,Carrera 36 Sur con Calle 18,4.418416,-75.260510
+295,454,Carrera 36 Sur con Calle 17 Sur,4.418406,-75.260260
+296,456,Carrera 28A Bis Sur con Calle 18,4.419947,-75.258734
+297,449,Calle 18 con Carrera 26 Sur,4.421403,-75.257225
+298,450,Carrera 25 Sur con Calle 19,4.421869,-75.255579
+300,562,Carrera 21 Sur con Calle 14,4.428093,-75.257245
+301,565,Carrera 21 Sur con Calle 14,4.427615,-75.256154
+303,567,Carrera 20 Sur con Calle 18,4.426039,-75.253773
+304,568,Carrera 20 Sur con Avenida Ricaurte,4.425605,-75.252394
+306,287,Carrera 2 Sur con Calle 13,4.440031,-75.242684
+307,298,Carrera 2 Sur con Calle 15A,4.438865,-75.240441
+308,299,Carrera 2 Sur con Calle 16,4.437963,-75.239145
+309,476,Transversal 1 con Calle 4A,4.447179,-75.248149
+310,472,Carrera 2 Sur con Calle 11A,4.440818,-75.243479
+311,20,Calle 40 con Carrera 10,4.442826,-75.211452
+312,19,Calle 38 con Carrera 10,4.442411,-75.214273
+313,32,Carrera 10 con Calle 37A,4.442774,-75.215135
+314,722,Carrera 9A con Calle 39B,4.441748,-75.212422
+315,719,Carrera 9A con Calle 38,4.441760,-75.214053
+316,724,Carrera 10 con Calle 42,4.443110,-75.210807
+317,598,Calle 21 con Carrera 8A Sur,4.431072,-75.241422
+319,871,Carrera 8 Sur con Calle 20,4.432048,-75.240957
+320,962,Carrera 8 Sur con Calle 21A,4.430958,-75.240254
+323,616,Carrera 8 Sur con Calle 23A,4.429839,-75.239484
+326,591,Calle 24 con Carrera 10 Sur,4.427481,-75.241302
+328,602,Carrera 8 Sur con Calle 17,4.434645,-75.242145
+329,620,Calle 23A con Carrera 5A Sur,4.430846,-75.237591
+330,623,Carrera 6 Sur con Calle 23C,4.429606,-75.237668
+331,630,Calle 23 con Calle 5A Sur,4.431288,-75.237608
+332,625,Carrera 6 Sur con Calle 24A,4.428958,-75.237448
+333,626,Carrera 5A Sur con Calle 24B,4.429128,-75.236382
+334,627,Calle 25 con Carrera 5A Sur,4.427975,-75.235916
+336,584,Carrera 11 Sur con Calle 22,4.429842,-75.242576
+337,595,Calle 23 con Carrera 10 Sur,4.429148,-75.241741
+338,318,Carrera 7 Sur con Calle 18,4.433853,-75.240950
+340,582,Carrera 11 Sur con Carrera 11 Bis Sur,4.431651,-75.242956
+342,585,Carrera 11 Sur con Calle 25B,4.424878,-75.241203
+347,600,Carrera 8 Sur con Calle 18,4.433359,-75.241616
+348,632,Carrera 5 Sur con Calle 18,4.434838,-75.239821
+349,633,Carrera 5 Sur con Calle 16A,4.435921,-75.241109
+350,634,Carrera 5 Sur con Calle 14A,4.437446,-75.242467
+351,635,Carrera 5A Sur con Calle 23B,4.430617,-75.237227
+352,636,Calle 23A con Carrera 5A Sur,4.430950,-75.237185
+355,662,Calle 25 con Carrera 1A Sur,4.432749,-75.231935
+356,665,Calle 25 con Carrera 2 Sur,4.432033,-75.232458
+357,663,Carrera 2 Sur con Calle 26,4.431891,-75.231909
+358,675,Carrera 2 Sur con Calle 28,4.430618,-75.230073
+359,666,Calle 24 con Carrera 4 Sur,4.430456,-75.233844
+360,668,Carrera 4 Sur con Calle 26A,4.429512,-75.232928
+363,676,Carrera 3 Sur con Calle 28,4.429006,-75.230186
+365,678,Carrera 3 Sur con Calle 28A,4.428664,-75.228980
+366,680,Carrera 3 Sur con Calle 32,4.428220,-75.228420
+368,682,Calle 33 con Carrera 2 Sur,4.428147,-75.227090
+372,684,Carrera 1B Sur con Calle 33,4.429064,-75.226134
+373,686,Calle 34 con Carrera 1A Bis Sur,4.428952,-75.224989
+375,639,Carrera 4 Sur con Calle 23D,4.429938,-75.234135
+376,672,Transversal 3 Sur con Calle 27B,4.429068,-75.231468
+377,538,Calle 16 con Carrera 1,4.439922,-75.238466
+378,121,Calle 17 con Carrera 6,4.443705,-75.234846
+379,126,Calle 16 con Carrera 7,4.444933,-75.235399
+380,159,Calle 16 con Carrera 4,4.442778,-75.236473
+381,125,Calle 16 con Carrera 4,4.442252,-75.236818
+382,122,Calle 17 con Carrera 4,4.441417,-75.236179
+383,158,Calle 17 con Carrera 3,4.440666,-75.236670
+384,124,Calle 16 con Carrera 2,4.440559,-75.237930
+385,123,Calle 17 con Carrera 2,4.439558,-75.237430
+389,310,Calle 18 con Carrera 4,4.441961,-75.234731
+390,312,Carrera 7 con Calle 18,4.443799,-75.233296
+391,823,Carrera 7 con Carrera 16A,4.444586,-75.235075
+392,561,Calle 15 con Carrera 4,4.443390,-75.237260
+393,817,Calle 15 con Avenida Carrera 5,4.443700,-75.237253
+394,831,Calle 15 con Carrera 4,4.442696,-75.237704
+395,1009,Calle 15 con Carrera 3A,4.442667,-75.238053
+396,1006,Calle 15 con Carrera 2,4.441112,-75.239353
+397,818,Calle 15 con Avenida Guabinal,4.446004,-75.235987
+398,559,Calle 15 con Carrera 6,4.444772,-75.236632
+399,1008,Calle 15 con Carrera 2,4.441664,-75.238890
+401,1005,Calle 15 con Carrera 1 Bis Sur,4.440475,-75.239596
+402,1007,Calle 15 con Carrera 3,4.441601,-75.238588
+403,558,Calle 15 con Carrera 7,4.444835,-75.236339
+404,821,Calle 15 con Avenida Guabinal,4.445664,-75.235894
+411,934,Calle 125 con Carrera 19B Sur,4.406562,-75.159581
+412,936,Carrera 18F Sur con Calle 125,4.407585,-75.158837
+414,932,Calle 125 con Carrera 19C Bis Sur,4.405211,-75.160161
+415,925,Carrera 19B Sur con Calle 125,4.406292,-75.159949
+416,929,Carrera 19B Sur con Calle 123,4.406525,-75.160920
+417,930,Carrera 19B Sur con Calle 122,4.406891,-75.161836
+418,927,Carrera 19C Sur con Calle 118,4.407702,-75.163853
+419,928,Carrera 19C Sur con Calle 117,4.408216,-75.164366
+420,926,Calle 116 con Carrera 19D Sur,4.408270,-75.165185
+421,782,Calle 77 con Carrera 8A Sur,4.426395,-75.189459
+422,781,Calle 77 con Carrera 8A Sur,4.426805,-75.189374
+423,780,Calle 77 con Carrera 8A Sur,4.427980,-75.189527
+424,994,Calle 77 con Carrera 8A Sur,4.428191,-75.189489
+425,779,Calle 77A con Carrera 7 Sur,4.428994,-75.189377
+426,777,Calle 79 con Carrera 6 Sur,4.429588,-75.188570
+427,1142,Carrera 6 Sur con Calle 79,4.429974,-75.187510
+428,457,Carrera 22 Sur con Calle 160,4.388879,-75.139071
+429,328,Carrera 21 Sur con Calle 160,4.389514,-75.137031
+430,327,Carrera 21 Sur con Calle 156,4.391598,-75.138898
+431,325,Carrera 21 Sur con Calle 152,4.394999,-75.143077
+432,324,Carrera 21 Sur con Calle 148,4.395974,-75.144714
+433,321,Carrera 21 Sur con Calle 148,4.396120,-75.144600
+434,461,Calle 152 con Carrera 21 Sur,4.393705,-75.142784
+435,460,Carrera 22 Sur con Calle 152,4.392488,-75.143382
+436,459,Carrera 22 Sur - Barrio Arboleda del Campestre,4.390000,-75.140317
+438,307,Avenida Carrera 12 Sur - Barrio Hacienda Santa Cruz,4.426799,-75.170460
+439,300,Avenida Carrera 12 Sur - Barrio La Florida,4.424862,-75.180941
+440,301,Avenida Carrera 12 Sur con Calle 94D,4.426020,-75.175852
+441,306,Avenida Carrera 12 Sur - Barrio Hacienda Santa Cruz,4.426248,-75.172436
+442,302,Avenida Carrera 12 Sur - Barrio Hacienda Santa Cruz,4.426507,-75.169660
+443,303,Avenida Carrera 12 Sur - Barrio Hacienda Santa Cruz,4.426574,-75.172348
+444,304,Avenida Carrera 12 Sur - Sector Hacienda Santa Cruz,4.426553,-75.162991
+445,305,Avenida Carrera 12 Sur con Calle 94D,4.426243,-75.174476
+446,937,Avenida Carrera 12 Sur - Barrio Santa Rita,4.423098,-75.144527
+447,944,Avenida Carrera 12 Sur - Barrio Santa Rita,4.423256,-75.144091
+448,958,Avenida Carrera 12 Sur - Barrio La Florida,4.424957,-75.182526
+449,959,Avenida Carrera 12 Sur - Barrio La Florida,4.424712,-75.182777
+450,960,Avenida Carrera 12 Sur con Calle 93,4.425797,-75.177260
+451,961,Avenida Carrera 12 Sur con Calle 94D,4.425673,-75.176600
+452,905,Calle 108 con Carrera 2A,4.439913,-75.168707
+453,902,Carrera 2 Bis con Calle 108,4.439212,-75.168358
+454,896,Diagonal 102 con Calle 103,4.440954,-75.172066
+455,897,Diagonal 102 con Carrera 3B,4.441158,-75.172474
+456,894,Diagonal 102 con Calle 102,4.441336,-75.172913
+457,895,Carrera 4 con Calle 102,4.441468,-75.173501
+458,898,Carrera 3 con Calle 105,4.440921,-75.170314
+459,899,Carrera 3 con Calle 107,4.441054,-75.169754
+460,900,Calle 108 con Carrera 4F,4.443075,-75.168814
+461,903,Calle 108 con Carrera 3,4.441480,-75.168799
+462,906,Carrera 3 con Calle 111,4.440419,-75.166493
+463,907,Carrera 3 con Calle 110,4.440660,-75.167179
+464,908,Carrera 3 con Calle 116,4.440770,-75.163295
+465,909,Carrera 3 con Calle 113,4.440395,-75.164826
+466,910,Carrera 3 con Calle 116,4.440962,-75.163058
+467,904,Carrera 3 con Calle 113,4.440250,-75.165288
+468,901,Carrera 3 con Calle 109,4.440771,-75.168295
+469,192,Carrera 7 con Calle 111,4.446043,-75.166257
+475,167,Calle 123 con Carrera 7,4.444987,-75.159790
+476,166,Calle 123 con Carrera 7,4.444780,-75.159723
+477,202,Carrera 6 con Calle 123,4.443491,-75.160669
+478,164,Carrera 6 con Calle 121,4.443570,-75.162496
+479,162,Carrera 7 con Calle 118,4.444156,-75.162995
+480,208,Carrera 6 con Calle 118,4.444128,-75.164013
+481,160,Carrera 7 con Calle 114,4.445292,-75.164448
+482,330,Carrera 4 Sur con Calle 122,4.438447,-75.158611
+483,1147,Carrera 1 Bis Sur con Calle 114,4.439118,-75.163802
+484,1148,Carrera 1A Sur con Calle 113,4.438959,-75.164116
+485,331,Carrera 4 Sur con Calle 122,4.438323,-75.158676
+486,332,Carrera 4 Sur con Calle 117,4.437694,-75.160651
+487,333,Carrera 4 Sur con Calle 117,4.437548,-75.160654
+488,334,Carrera 4 Sur con Calle 113A,4.437090,-75.163690
+489,335,Carrera 4 Sur con Calle 114,4.436997,-75.163209
+490,336,Carrera 4 Sur con Calle 112D,4.436999,-75.165121
+491,337,Carrera 4 Sur con Calle 112D,4.436911,-75.164701
+492,338,Carrera 4 Sur con Calle 111,4.436755,-75.167317
+493,341,Carrera 4 Sur con Diagonal 106A,4.435969,-75.168881
+494,911,Calle 116 con Carrera 1A Sur,4.439028,-75.162011
+495,912,Carrera 3 Sur con Calle 116,4.438129,-75.161857
+496,54,Carrera 15D Sur con Calle 144,4.408498,-75.145549
+497,53,Carrera 15A Sur con Calle 144,4.409958,-75.145684
+500,49,Calle 144B con Carrera 15D Sur,4.409027,-75.144368
+501,50,Calle 144B con Carrera 15E Sur,4.408558,-75.144180
+502,55,Carrera 16 Sur con Calle 143,4.407255,-75.146380
+503,46,Calle 143A con Carrera 17 Sur,4.405806,-75.145566
+504,604,Calle 144 con Carrera 15C Sur,4.409176,-75.145844
+506,952,Calle 144B con Calle 145,4.407397,-75.143699
+507,945,Calle 143A con Carrera 16A Sur,4.406688,-75.145670
+509,939,Calle 143 con Calle 18B Sur,4.405052,-75.145857
+510,942,Calle 143 con Carrera 18C Sur,4.404608,-75.145999
+511,943,Calle 143 con Carrera 18G Sur,4.403662,-75.146721
+512,940,Calle 143 con Carrera 18J Sur,4.402676,-75.147094
+513,941,Calle 143 con Avenida Mirolindo,4.401877,-75.147717
+516,953,Carrera 15F Sur con Calle 144,4.408083,-75.145115
+517,949,Carrera 16 Sur con Calle 144,4.406454,-75.144767
+518,501,Carrera 11 con Calle 4,4.452398,-75.244362
+520,826,Carrera 7 con Calle 10,4.447694,-75.241490
+521,495,Carrera 7 con Calle 6,4.449191,-75.243069
+522,494,Carrera 7 con Calle 5,4.450188,-75.243715
+523,496,Calle 6 con Carrera 7,4.450054,-75.243097
+524,499,Carrera 11 con Calle 6,4.451140,-75.242169
+525,853,Carrera 11 con Calle 5,4.451509,-75.242977
+526,500,Carrera 11 con Calle 4,4.452753,-75.244848
+528,503,Carrera 10 con Calle 1A,4.453300,-75.246476
+529,502,Calle 3 con Carrera 7,4.451942,-75.245611
+531,491,Calle 6 con Carrera 5,4.448477,-75.244568
+532,490,Calle 6 con Carrera 5,4.447998,-75.244830
+536,497,Calle 10 con Carrera 10,4.449526,-75.240392
+537,957,Calle 10 con Carrera 6,4.446763,-75.241253
+538,1095,Avenida Ambalá con Calle 98,4.447479,-75.176893
+539,235,Avenida Ambalá con Carrera 5A,4.441413,-75.227013
+540,886,Avenida Ambalá con Carrera 7,4.442511,-75.226368
+541,1125,Avenida Ambalá con Calle 29,4.443534,-75.223389
+542,1098,Avenida Ambalá con Calle 94,4.447654,-75.180258
+543,359,Avenida Ambalá con Carrera 6,4.441733,-75.226956
+544,726,Avenida Ambalá con Calle 73,4.447693,-75.195018
+545,745,Avenida Ambalá con Calle 73,4.447335,-75.194566
+546,1101,Avenida Ambalá con Carrera 14,4.446210,-75.183599
+547,1103,Avenida Ambalá con Calle 79,4.446278,-75.189845
+548,729,Avenida Ambalá con Calle 80,4.446556,-75.189237
+549,647,Avenida Ambalá con Calle 32,4.444797,-75.219359
+550,228,Avenida Ambalá con Calle 104,4.446622,-75.172704
+551,227,Avenida Ambalá con Calle 104,4.447023,-75.173305
+552,230,Avenida Ambalá con Calle 101B,4.447290,-75.174514
+553,229,Avenida Ambalá con Calle 101B,4.447440,-75.174335
+554,1094,Avenida Ambalá con Calle 99,4.447842,-75.176185
+555,1096,Avenida Ambalá con Calle 95B,4.447563,-75.178819
+556,1099,Avenida Ambalá con Calle 93B,4.447316,-75.181084
+557,811,Carrera 14 con Avenida Ambalá,4.446786,-75.183333
+558,1100,Avenida Ambalá con Carrera 14A,4.446441,-75.184550
+559,232,Avenida Ambalá con Calle 85,4.446220,-75.185283
+560,231,Avenida Ambalá con Calle 84,4.446740,-75.186394
+561,1102,Avenida Ambalá con Calle 82,4.446698,-75.188133
+562,,Avenida Ambalá con Calle 76,4.446685,-75.191730
+563,,Avenida Ambalá con Calle 75A,4.446957,-75.192000
+564,1107,Avenida Ambalá con Calle 66,4.447661,-75.197167
+565,1106,Avenida Ambalá con Calle 66,4.447956,-75.196633
+566,1109,Avenida Ambalá con Calle 66A,4.447659,-75.199366
+567,1108,Avenida Ambalá con Calle 66A,4.447897,-75.199052
+568,1110,Avenida Ambalá con Calle 62,4.447659,-75.203101
+569,1111,Avenida Ambalá con Calle 63,4.447595,-75.201651
+570,1112,Avenida Ambalá con Calle 53,4.447181,-75.205833
+571,1113,Avenida Ambalá con Calle 61C,4.446489,-75.205331
+572,1114,Avenida Ambalá con Calle 53,4.446766,-75.207557
+573,1115,Avenida Ambalá con Calle 53,4.446531,-75.207892
+574,1116,Avenida Ambalá con Calle 45,4.446652,-75.209369
+575,1117,Avenida Ambalá con Calle 45,4.446387,-75.209451
+576,1118,Avenida Ambalá con Calle 41,4.446704,-75.210688
+577,1119,Avenida Ambalá con Calle 40 Bis,4.446472,-75.211146
+578,1121,Avenida Ambalá con Calle 39,4.446408,-75.212810
+579,1122,Avenida Ambalá con Carrera 13,4.445794,-75.215805
+580,1123,Avenida Ambalá con Calle 31,4.444404,-75.220674
+581,1124,Avenida Ambalá con Calle 30,4.443810,-75.221809
+582,161,Avenida Ambalá con Calle 29,4.443710,-75.223548
+583,233,Avenida Ambalá con Calle 63,4.447865,-75.201459
+584,234,Avenida Ambalá con Calle 34,4.445270,-75.216942
+585,458,Avenida Ambalá con Calle 35B,4.446310,-75.215044
+586,986,Avenida Ambalá con Transversal 8,4.443177,-75.225184
+587,1120,Avenida Ambalá con Transversal 8,4.443396,-75.225243
+588,323,Avenida Ambalá con Calle 28,4.443567,-75.224311
+589,285,Avenida Ambalá con Calle 32,4.444796,-75.218532
+590,287,Avenida Ambalá con Calle 29,4.443877,-75.222664
+591,579,Avenida Ricaurte con Carrera 13 Sur,4.430516,-75.245332
+592,417,Carrera 5 Sur con Calle 14 Bis,4.437498,-75.242583
+593,415,Carrera 1C Sur con Calle 13,4.440538,-75.242245
+594,419,Transversal 4 Sur con Carrera 8 Sur,4.435594,-75.242718
+595,431,Calle 20 con Carrera 25 Bis Sur,4.423542,-75.253017
+596,1002,Avenida Ricaurte con Carrera 11B Sur,4.432000,-75.244250
+597,1003,Calle 20 con Carrera 11C Sur,4.431704,-75.244207
+598,420,Avenida Ricaurte con Carrera 10D Sur,4.433403,-75.243346
+599,423,Calle 20 con Calle 21A,4.429198,-75.246146
+600,425,Calle 20 - Barrio Llano Largo,4.426899,-75.248858
+601,433,Calle 20 con Carrera 24 Sur,4.422346,-75.253965
+602,434,Avenida Ricaurte con Carrera 25 Sur,4.420725,-75.255486
+603,435,Calle 20 con Carrera 27 Sur,4.420540,-75.255369
+604,47,Calle 20 con Carrera 14A Sur,4.428283,-75.247137
+605,,Calle 20 con Carrera 12 Sur,4.431005,-75.244646
+606,416,Avenida Ricaurte con Calle 12,4.438819,-75.243464
+607,418,Avenida Ricaurte con Carrera 9B Sur,4.435408,-75.242984
+608,421,Calle 20 con Transversal 4 Sur,4.433483,-75.243108
+609,422,Avenida Ricaurte con Calle 21A,4.429692,-75.246025
+610,424,Avenida Ricaurte - Barrio Llano Largo,4.427264,-75.248789
+611,426,Avenida Ricaurte con Carrera 20 Sur,4.425965,-75.250535
+612,427,Calle 20 con Carrera 25 Sur,4.425677,-75.250462
+613,428,Carrera 21 Sur con Avenida Ricaurte,4.424632,-75.252181
+614,429,Calle 20 con Carrera 25 Sur,4.424563,-75.251918
+615,430,Avenida Ricaurte con Calle 22A Sur,4.423735,-75.253099
+616,432,Avenida Ricaurte con Calle 22A Sur,4.422689,-75.253964
+617,436,Avenida Ricaurte con Carrera 29A Sur,4.418610,-75.257546
+618,437,Calle 20 con Carrera 27 Sur,4.419060,-75.256884
+619,439,Calle 20 con Carrera 28B Sur,4.417257,-75.258352
+620,65,Calle 20 con Carrera 27 Sur,4.419595,-75.256184
+621,988,Avenida Ricaurte con Carrera 11 Sur,4.432756,-75.243755
+622,,Calle 20 con Carrera 11 Bis Sur,4.432310,-75.243790
+623,85,Carrera 4B con Calle 35,4.432867,-75.220893
+624,87,Carrera 4B con Calle 32,4.434677,-75.223319
+625,89,Carrera 4B con Calle 30,4.435483,-75.224455
+626,695,Calle 93 con Carrera 3 Sur,4.434729,-75.178060
+627,738,Carrera 2 Sur con Avenida Pedro Tafur,4.434441,-75.185964
+628,833,Carrera 2 Sur con Calle 93,4.435060,-75.178987
+629,824,Carrera 4 Sur - Barrio Ciudadela Simón Bolívar,4.434567,-75.175281
+630,674,Carrera 4 Sur con Calle 93,4.434273,-75.176603
+631,664,Carrera 4 Sur con Calle 93,4.433995,-75.177080
+632,671,Carrera 2 Sur con Calle 103,4.436700,-75.171240
+633,670,Calle 103 con Carrera 3 Sur,4.436154,-75.170297
+634,191,Carrera 2 Sur con Calle 100,4.436379,-75.173436
+635,800,Carrera 4 Sur con Calle 103,4.435656,-75.170092
+636,727,Carrera 4 Sur con Calle 100,4.435068,-75.173404
+637,697,Calle 93 con Carrera 3 Sur,4.434408,-75.177629
+638,640,Carrera 2 Sur con Calle 85,4.434057,-75.183187
+639,347,Carrera 2 Sur con Calle 100,4.435871,-75.174610
+640,351,Carrera 2 Sur con Calle 93,4.435111,-75.177936
+641,352,Carrera 2 Sur con Calle 89,4.434801,-75.180323
+642,353,Carrera 2 Sur con Calle 89,4.434655,-75.180288
+643,354,Carrera 2 Sur con Calle 89,4.434616,-75.181966
+644,355,Carrera 2 Sur con Calle 89,4.434389,-75.182163
+645,356,Carrera 2 Sur con Calle 85,4.434102,-75.183558
+646,358,Carrera 2 Sur con Calle 85,4.433939,-75.184471
+647,723,Carrera 3 Sur con Calle 85,4.433069,-75.183672
+648,343,Calle 103 con Carrera 3 Sur,4.436079,-75.170523
+649,340,Carrera 4 Sur con Calle 103,4.435706,-75.170566
+650,215,Carrera 4 Sur con Calle 100,4.435309,-75.172261
+651,345,Carrera 2 Sur con Carrera 1B Sur,4.436462,-75.172324
+652,216,Carrera 4 Sur con Calle 100,4.434669,-75.174262
+653,883,Carrera 4 Sur con Calle 93,4.434276,-75.175822
+654,349,Carrera 2 Sur con Calle 93,4.435503,-75.176307
+655,350,Carrera 2 Sur con Calle 93,4.435345,-75.177699
+656,654,Calle 89 con Carrera 3 Sur,4.433638,-75.180743
+657,518,Calle 89 con Carrera 4 Sur,4.433450,-75.180837
+658,721,Transversal 3 Sur con Carrera 4 Sur,4.432767,-75.182198
+659,720,Transversal 3 Sur con Carrera 4 Sur,4.432765,-75.182520
+660,507,Carrera 3 Sur con Calle 85,4.433085,-75.184005
+661,212,Carrera 4 Sur con Calle 100,4.435117,-75.172299
+662,207,Carrera 4 Sur con Calle 100,4.434806,-75.174238
+663,344,Carrera 2 Sur con Carrera 1B Sur,4.436656,-75.172165
+664,866,Carrera 2 con Calle 93,4.436904,-75.178649
+665,888,Carrera 2 con Calle 99A,4.438305,-75.173879
+666,870,Calle 96 con Carrera 2C,4.438327,-75.176555
+667,873,Calle 96 con Carrera 2C,4.438480,-75.176753
+668,875,Calle 96 con Carrera 4B,4.441242,-75.177145
+669,878,Carrera 3 con Calle 94A,4.438710,-75.178222
+670,874,Carrera 3 con Calle 92A,4.438487,-75.179292
+671,867,Carrera 2 con Calle 92,4.436671,-75.179418
+672,864,Carrera 2 con Calle 89,4.436375,-75.181248
+673,465,Calle 88 con Carrera 2C,4.437384,-75.182278
+674,863,Carrera 2 con Calle 86B,4.436025,-75.183205
+675,859,Calle 86 con Carrera 2B,4.436881,-75.184130
+676,858,Calle 86 con Carrera 3,4.437066,-75.184116
+677,857,Calle 86 con Carrera 3A,4.437993,-75.184351
+678,860,Carrera 3 con Calle 85,4.437185,-75.184617
+680,187,Carrera 4 con Calle 84,4.438424,-75.186036
+681,855,Calle 86 con Carrera 4A Bis,4.439293,-75.184790
+682,856,Calle 86 con Carrera 3B,4.438369,-75.184541
+683,862,Carrera 2 con Calle 87A,4.435998,-75.182612
+684,865,Calle 91 con Carrera 2A,4.437045,-75.180216
+685,868,Carrera 2 con Calle 94A,4.437100,-75.177625
+686,872,Calle 96 con Carrera 3C,4.440252,-75.176978
+687,876,Calle 96 con Carrera 3B,4.439891,-75.177085
+688,879,Carrera 3 con Calle 91,4.438269,-75.180322
+689,881,Carrera 3 con Calle 87,4.437508,-75.183121
+690,882,Carrera 3 con Calle 86,4.437342,-75.183873
+691,885,Carrera 2 con Calle 97,4.437938,-75.175304
+692,889,Calle 100 con Carrera 2,4.438342,-75.173237
+693,890,Calle 100 con Carrera 3,4.439945,-75.173573
+694,891,Calle 100 con Carrera 3,4.440119,-75.173751
+695,892,Carrera 4D con Calle 100,4.442381,-75.174308
+696,893,Calle 100 con Carrera 4C,4.442211,-75.174407
+697,869,Carrera 2 con Calle 99A,4.438537,-75.173600
+698,880,Calle 100 con Carrera 2A,4.438980,-75.173408
+699,188,Calle 100 con Carrera 4,4.441119,-75.174118
+700,839,Calle 91 con Carrera 17,4.450770,-75.185567
+701,840,Calle 91 con Carrera 17C,4.451282,-75.186097
+702,841,Calle 91 con Carrera 15A,4.447767,-75.183204
+703,842,Calle 91 con Carrera 16,4.448736,-75.184052
+704,845,Calle 91 con Calle 16C,4.449857,-75.184876
+705,847,Calle 91 con Calle 16C,4.449789,-75.184957
+706,843,Calle 96 con Carrera 16A,4.449624,-75.178879
+707,844,Calle 96 con Carrera 17A,4.451403,-75.179424
+708,846,Calle 96 con Carrera 21,4.455797,-75.180712
+709,848,Calle 95 con Carrera 21A,4.455934,-75.181798
+710,593,Calle 67A Bis con Carrera 22,4.458591,-75.202574
+711,592,Calle 67A Bis con Carrera 21H,4.458478,-75.202510
+712,614,Calle 69A con Carrera 24,4.460742,-75.201008
+713,610,Carrera 24A con Calle 69A,4.461245,-75.201353
+714,10,Calle 61C con Carrera 23B,4.460701,-75.204811
+715,11,Calle 61C con Carrera 23B,4.461523,-75.205095
+716,813,Carrera 17 con Calle 64A,4.451458,-75.201644
+717,820,Calle 69A con Carrera 21H,4.458214,-75.200388
+718,819,Carrera 21H con Calle 69A,4.458005,-75.200654
+719,830,Calle 68 con Carrera 21D,4.456381,-75.201429
+720,829,Calle 67 con Carrera 21D,4.456817,-75.202735
+721,828,Calle 67 con Carrera 21C,4.456657,-75.202656
+722,815,Calle 67 con Carrera 20,4.454738,-75.202227
+723,814,Calle 67 con Carrera 19A Bis,4.454187,-75.201853
+724,832,Carrera 20 con Calle 62,4.454110,-75.203735
+725,835,Calle 61C con Carrera 19,4.452712,-75.203731
+726,834,Carrera 17 con Calle 62,4.451344,-75.203519
+727,836,Calle 64 con Carrera 17,4.450890,-75.202597
+728,812,Calle 67 con Carrera 17,4.451821,-75.200403
+729,810,Carrera 16 con Calle 66A,4.450712,-75.200222
+730,837,Calle 64 con Carrera 15A,4.449870,-75.201974
+731,838,Calle 64 con Carrera 15,4.448957,-75.201606
+732,816,Calle 68 con Carrera 21G,4.457325,-75.200930
+733,851,Calle 44 con Carrera 7C,4.439378,-75.210087
+734,861,Calle 44 con Carrera 7,4.437558,-75.210124
+735,728,Calle 44 con Carrera 9C,4.442789,-75.210098
+736,746,Calle 44 con Carrera 8,4.440190,-75.210163
+737,744,Calle 44 con Carrera 7B Bis,4.439316,-75.210193
+738,741,Calle 44 con Carrera 6 Bis,4.436302,-75.210083
+739,41,Carrera 7 con Calle 71,4.439347,-75.196102
+740,765,Calle 71 con Carrera 4B,4.436882,-75.195110
+741,539,Calle 64 con Carrera 8,4.440775,-75.201790
+742,545,Calle 67 con Avenida Guabinal,4.441327,-75.199381
+743,950,Calle 79 con Carrera 1C,4.435954,-75.188589
+745,803,Carrera 8 con Calle 76A,4.440395,-75.192443
+746,774,Carrera 8 con Calle 74,4.440448,-75.194227
+747,464,Carrera 8 con Calle 71,4.440503,-75.195934
+748,801,Carrera 8 con Calle 69,4.440541,-75.197173
+750,789,Carrera 11C con Calle 65,4.443978,-75.202302
+751,790,Carrera 11C con Calle 65,4.444175,-75.202224
+752,,Calle 67 con Carrera 10B,4.443572,-75.199880
+753,787,Calle 64 con Carrera 10,4.442392,-75.202261
+754,788,Calle 64 con Avenida Guabinal,4.442154,-75.202274
+755,786,Carrera 8 con Calle 62,4.439838,-75.202113
+756,784,Calle 64 con Carrera 8,4.439496,-75.201478
+757,783,Calle 64 con Carrera 6,4.437876,-75.200884
+758,1146,Calle 77 con Carrera 13,4.445775,-75.190956
+759,1145,Calle 77 con Carrera 11B,4.445011,-75.191013
+761,743,Avenida Carrera 5 con Avenida Jordán,4.439175,-75.187988
+762,361,Carrera 1 con Calle 80,4.435173,-75.187698
+763,360,Carrera 1 con Calle 79,4.435191,-75.188067
+764,773,Carrera 4 con Calle 79,4.437778,-75.188531
+765,742,Carrera 4 con Calle 78A,4.437516,-75.189518
+766,772,Carrera 4 con Calle 78A,4.437373,-75.189761
+767,770,Carrera 4 con Calle 77A,4.437102,-75.190662
+768,605,Avenida Carrera 5 con Calle 70,4.437232,-75.195897
+769,762,Carrera 3 con Calle 69,4.434838,-75.196184
+770,771,Carrera 4 con Calle 77,4.437203,-75.190764
+771,947,Calle 79 con Carrera 4B,4.438577,-75.189154
+772,362,Carrera 1 con Calle 76,4.434397,-75.191343
+773,363,Carrera 1 con Calle 76,4.434346,-75.190939
+774,364,Carrera 1 con Calle 74,4.434127,-75.192357
+775,366,Carrera 1 con Calle 71,4.433637,-75.194430
+776,367,Carrera 1 con Calle 70,4.433390,-75.194904
+777,369,Carrera 1A con Calle 67,4.433324,-75.197126
+778,370,Carrera 1A con Calle 69,4.433776,-75.195802
+779,371,Carrera 2 con Calle 67,4.434130,-75.197689
+780,372,Carrera 2 con Calle 65A,4.433945,-75.198175
+781,373,Carrera 2 con Calle 64,4.433626,-75.199915
+782,374,Carrera 2 con Calle 64,4.433457,-75.200064
+783,756,Calle 64 con Carrera 3A,4.434365,-75.199836
+784,757,Calle 64 con Carrera 4A,4.435273,-75.200071
+785,758,Calle 67 con Carrera 4B,4.436129,-75.198041
+786,759,Calle 67 con Carrera 3A,4.434831,-75.197762
+787,760,Carrera 3 con Calle 68,4.434564,-75.197362
+788,761,Carrera 3 con Calle 68,4.434852,-75.196623
+789,763,Carrera 3 con Calle 71,4.435223,-75.195063
+790,767,Carrera 4 con Calle 72,4.436276,-75.194492
+791,766,Carrera 4 con Calle 72A,4.436251,-75.194174
+792,768,Carrera 4 con Calle 74,4.436598,-75.192948
+793,769,Carrera 4 con Calle 76,4.436905,-75.192014
+794,804,Calle 77 con Carrera 5A,4.439010,-75.191499
+795,805,Calle 77 con Carrera 5A,4.439352,-75.191652
+796,806,Calle 77 con Carrera 8A,4.440941,-75.191940
+797,807,Calle 77 con Avenida Guabinal,4.441556,-75.192092
+798,808,Calle 77 con Carrera 9A Bis,4.442500,-75.191853
+799,809,Calle 77 con Carrera 11,4.443908,-75.191859
+800,852,Avenida Carrera 5 con Calle 68,4.436822,-75.197584
+801,849,Calle 77 con Transversal 11D,4.444848,-75.191317
+802,484,Calle 10 con Carrera 1,4.443314,-75.243375
+803,482,Carrera 1 con Calle 9,4.443056,-75.244573
+804,570,Carrera 1 con Calle 5,4.445142,-75.246539
+805,480,Carrera 1 con Calle 5,4.445897,-75.247357
+806,108,Carrera 1 con Calle 18,4.437820,-75.236732
+807,109,Carrera 1 con Calle 16,4.439350,-75.238285
+808,110,Carrera 1 con Calle 12,4.441886,-75.241528
+809,111,Carrera 1 con Calle 11,4.442664,-75.243157
+810,479,Transversal 1 con Calle 4A,4.446830,-75.247842
+811,481,Carrera 1 con Calle 5,4.445491,-75.246835
+812,483,Carrera 1 con Calle 9,4.443465,-75.244753
+813,652,Carrera 1 con Calle 24,4.434590,-75.232272
+814,653,Carrera 1 con Calle 22,4.435658,-75.233678
+816,688,Carrera 1 con Calle 33A,4.430179,-75.225100
+818,690,Carrera 1 con Calle 29B,4.431305,-75.226798
+820,692,Carrera 1 con Calle 28A,4.432116,-75.228054
+823,966,Carrera 1C Sur con Calle 19,4.437242,-75.235850
+824,42,Calle 24 con Carrera 4F Sur,4.427167,-75.233003
+825,645,Calle 24 con Carrera 4I Sur,4.426529,-75.232832
+826,667,Calle 26 con Carrera 3 Bis Sur,4.430092,-75.232935
+828,641,Calle 24 con Carrera 4L Sur,4.424294,-75.232482
+830,643,Calle 24 con Carrera 4L Sur,4.425646,-75.232196
+832,649,Calle 24 con Carrera 4C Sur,4.428476,-75.233228
+834,651,Calle 24 con Carrera 1A Sur,4.432993,-75.232628
+835,409,Calle 19 con Avenida Guabinal,4.445137,-75.232405
+836,410,Calle 19 con Carrera 7,4.443375,-75.232884
+837,317,Diagonal 21 con Carrera 23,4.459301,-75.224503
+839,311,Diagonal 19 con Calle 21,4.449584,-75.228713
+840,924,Calle 19 con Carrera 7,4.443982,-75.232858
+841,316,Calle 19 con Carrera 3A,4.440826,-75.234405
+842,315,Calle 19 con Carrera 3,4.439938,-75.234622
+843,1004,Calle 19 con Carrera 3,4.439422,-75.235038
+844,313,Calle 19 con Carrera 3,4.439125,-75.234870
+846,309,Calle 19 con Carrera 9,4.446228,-75.231948
+847,411,Calle 19 con Carrera 4,4.441438,-75.233797
+848,,Avenida Pedro Tafur con Avenida Carrera 12 Sur,4.426406,-75.186041
+849,,Avenida Pedro Tafur con Avenida Carrera 12 Sur,4.426319,-75.186306
+850,,Avenida Pedro Tafur con Carrera 6 Sur,4.428607,-75.186203
+851,,Avenida Pedro Tafur con Carrera 4,4.437927,-75.186614
+852,,Avenida Pedro Tafur con Carrera 4,4.438607,-75.186908
+853,284,Avenida Pedro Tafur con Carrera 4,4.437806,-75.186843
+854,286,Avenida Pedro Tafur con Carrera 3,4.436488,-75.186637
+855,290,Avenida Pedro Tafur con Calle 83,4.432690,-75.186727
+856,291,Avenida Pedro Tafur con Calle 83,4.432807,-75.186537
+857,292,Avenida Pedro Tafur con Carrera 5 Sur,4.430594,-75.186579
+858,294,Avenida Pedro Tafur con Transversal 13 Sur,4.424128,-75.186128
+859,288,Avenida Pedro Tafur con Carrera 1,4.435037,-75.186854
+860,289,Avenida Pedro Tafur con Carrera 1,4.435223,-75.186655
+861,295,Avenida Pedro Tafur con Transversal 13 Sur,4.423961,-75.185892
+862,293,Avenida Pedro Tafur con Carrera 5 Sur,4.430914,-75.186406
+863,,Avenida Pedro Tafur con Carrera 6 Sur,4.429325,-75.186465
+864,384,Carrera 6 con Calle 43,4.435934,-75.210803
+865,149,Avenida Carrera 5 con Calle 28,4.439866,-75.224710
+866,51,Avenida Carrera 5 con Calle 39B,4.436783,-75.214929
+867,170,Avenida Carrera 8 con Calle 138,4.445681,-75.149292
+868,1070,Avenida Carrera 8 con Calle 134,4.445756,-75.151711
+869,1071,Avenida Carrera 8 con Calle 135,4.445893,-75.151011
+870,175,Avenida Carrera 8 con Calle 145,4.445708,-75.145142
+871,172,Avenida Carrera 8 con Calle 139,4.445673,-75.148342
+872,173,Avenida Carrera 8 con Calle 139,4.445775,-75.147956
+873,56,Avenida Carrera 5 con Calle 23,4.440658,-75.229829
+874,9,Avenida Carrera 8 con Calle 141,4.445729,-75.146045
+875,8,Avenida Carrera 8 con Calle 135,4.445722,-75.150594
+876,7,Avenida Carrera 8 con Calle 129,4.445897,-75.156310
+877,6,Avenida Carrera 8 con Calle 115,4.446121,-75.164523
+878,5,Avenida Carrera 5 con Transversal 5,4.443773,-75.170655
+879,4,Avenida Carrera 5 con Calle 102,4.442930,-75.173837
+880,3,Avenida Carrera 5 con Carrera 5,4.442430,-75.175817
+881,2,Avenida Carrera 5 con Calle 95,4.441860,-75.178097
+882,1,Avenida Carrera 5 con Calle 87,4.440550,-75.183345
+883,451,Avenida Carrera 5 con Calle 41,4.435914,-75.212751
+884,1022,Avenida Carrera 5 con Calle 34,4.438644,-75.219335
+885,621,Avenida Carrera 5 con Calle 43,4.434433,-75.210954
+886,1024,Avenida Carrera 5 con Calle 35,4.438392,-75.218555
+887,935,Avenida Carrera 5 con Calle 11,4.445739,-75.240939
+888,931,Avenida Carrera 5 con Calle 11,4.445918,-75.240938
+889,523,Avenida Carrera 5 con Calle 11,4.445489,-75.240145
+890,139,Avenida Carrera 5 con Calle 12,4.445074,-75.239323
+891,141,Avenida Carrera 5 con Calle 14,4.444365,-75.237459
+892,329,Avenida Jordán con Avenida Carrera 5,4.439402,-75.187991
+893,791,Avenida Jordán con Avenida Carrera 5,4.439572,-75.187984
+894,1023,Avenida Carrera 5 con Calle 34,4.438825,-75.219102
+895,1025,Avenida Carrera 5 con Calle 35,4.438617,-75.218399
+896,970,Avenida Carrera 5 con Calle 37 Bis,4.438173,-75.216768
+897,971,Avenida Carrera 5 con Calle 37 Bis,4.437934,-75.217080
+898,137,Avenida Carrera 5 con Calle 11,4.445356,-75.240247
+899,147,Avenida Carrera 5 con Calle 20,4.441319,-75.231856
+900,174,Avenida Carrera 5 con Calle 31,4.439371,-75.221415
+901,171,Avenida Carrera 8 con Calle 138,4.445844,-75.149648
+902,,Avenida Carrera 5 con Carrera 5,4.442785,-75.175241
+903,157,Avenida Carrera 5 con Calle 96,4.442363,-75.176972
+904,155,Avenida Carrera 5 con Calle 88,4.441090,-75.181943
+905,1021,Avenida Carrera 5 con Calle 32,4.439316,-75.220586
+906,1020,Avenida Carrera 5 con Calle 32,4.439046,-75.220507
+907,,Avenida Carrera 5 con Calle 26,4.440404,-75.226699
+908,1012,Avenida Carrera 5 con Calle 24,4.440376,-75.228697
+909,1013,Avenida Carrera 5 con Calle 23,4.440685,-75.228817
+910,1014,Avenida Carrera 5 con Calle 26A,4.440027,-75.225811
+911,,Avenida Carrera 5 con Calle 30,4.439693,-75.222775
+912,1017,Avenida Carrera 5 con Calle 30,4.439947,-75.222855
+913,1018,Avenida Carrera 5 con Calle 31,4.439577,-75.222056
+914,1019,Avenida Carrera 5 con Calle 30,4.439906,-75.222354
+915,1026,Avenida Carrera 5 con Calle 26A,4.440364,-75.225955
+916,1027,Avenida Carrera 5 con Calle 39B,4.436568,-75.214600
+917,1028,Avenida Carrera 5 con Calle 39B,4.437076,-75.214895
+918,1029,Avenida Carrera 5 con Calle 41,4.435755,-75.213062
+919,1030,Avenida Carrera 5 con Calle 40,4.436653,-75.214097
+920,1031,Avenida Carrera 4 con Calle 44,4.432017,-75.209127
+921,1032,Avenida Carrera 4 con Calle 44A,4.432004,-75.208689
+922,1033,Avenida Carrera 4 con Calle 48,4.433339,-75.206158
+923,1034,Avenida Carrera 4 con Calle 47,4.432770,-75.207051
+924,1035,Avenida Carrera 4 con Carrera 3B,4.433433,-75.205584
+925,1036,Avenida Carrera 5 con Calle 59,4.435445,-75.203650
+926,1037,Avenida Carrera 5 con Calle 58,4.435519,-75.203976
+927,1038,Avenida Jordán con Calle 61A,4.436091,-75.201096
+928,1039,Avenida Jordán con Calle 61A,4.436217,-75.201377
+929,1040,Avenida Carrera 5 con Calle 65,4.436394,-75.199743
+931,1042,Avenida Jordán con Calle 65A,4.436636,-75.199708
+932,1043,Calle 65A con Avenida Jordán,4.436718,-75.199355
+933,1044,Avenida Jordán con Calle 69,4.437141,-75.196859
+934,1045,Avenida Jordán con Calle 67,4.437063,-75.197906
+936,1047,Avenida Jordán con Calle 69,4.437571,-75.195930
+937,1048,Avenida Jordán con Calle 75,4.438061,-75.193191
+940,1051,Avenida Jordán con Calle 77,4.438633,-75.191790
+941,1052,Avenida Carrera 5 con Calle 94,4.441636,-75.179050
+942,1054,Avenida Carrera 5 con Calle 102,4.443242,-75.172697
+943,1059,Avenida Carrera 8 con Calle 114,4.446344,-75.165996
+944,1060,Avenida Carrera 8 con Calle 115,4.446091,-75.163121
+945,1061,Avenida Carrera 8 con Calle 115,4.446267,-75.163090
+946,1062,Avenida Carrera 8 con Calle 121A,4.446024,-75.160646
+947,1063,Avenida Carrera 8 con Calle 121A,4.446185,-75.160672
+948,1064,Avenida Carrera 8 con Calle 124,4.445993,-75.159385
+949,1065,Avenida Carrera 8 con Calle 124,4.446129,-75.158952
+950,1066,Avenida Carrera 8 con Calle 130,4.445858,-75.155205
+951,1067,Avenida Carrera 8 con Calle 130,4.446019,-75.155141
+952,1068,Avenida Carrera 8 con Calle 132,4.445790,-75.153420
+953,1069,Avenida Carrera 8 con Calle 132,4.445955,-75.153285
+954,138,Avenida Carrera 5 con Calle 12,4.444925,-75.239430
+955,140,Avenida Carrera 5 con Calle 15,4.444100,-75.237373
+956,142,Avenida Carrera 5 con Calle 15,4.443662,-75.236579
+957,143,Avenida Carrera 5 con Calle 17,4.443163,-75.235631
+958,144,Avenida Carrera 5 con Calle 16,4.443410,-75.235666
+959,145,Avenida Carrera 5 con Calle 17,4.442842,-75.235036
+960,146,Avenida Carrera 5 con Calle 17,4.442919,-75.234748
+961,148,Avenida Carrera 5 con Calle 22,4.441028,-75.230051
+962,151,Calle 43A con Carrera 4B,4.433139,-75.210204
+963,152,Avenida Jordán con Calle 77,4.438705,-75.190770
+964,153,Avenida Jordán con Calle 78,4.439019,-75.190233
+965,154,Avenida Carrera 5 con Calle 91,4.441137,-75.181036
+966,156,Avenida Carrera 5 con Calle 96,4.442151,-75.176913
+967,168,Avenida Carrera 8 con Calle 124,4.445901,-75.157756
+968,169,Avenida Carrera 8 con Calle 129,4.446085,-75.157391
+969,740,Avenida Carrera 5 con Avenida del Ferrocarril,4.432410,-75.210832
+970,972,Avenida Carrera 5 con Calle 43,4.434802,-75.211318
+971,973,Avenida Carrera 5 con Calle 43,4.434748,-75.211658
+972,974,Avenida Carrera 5 con Calle 63,4.436345,-75.200960
+974,976,Avenida Carrera 5 con Calle 87,4.440475,-75.184408
+975,977,Avenida Carrera 5 con Calle 87,4.440254,-75.184367
+976,979,Avenida Carrera 5 con Carrera 5,4.442676,-75.174913
+977,1010,Avenida Carrera 5 con Calle 20,4.441381,-75.232113
+978,1011,Avenida Carrera 5 con Calle 20,4.441585,-75.231864
+980,1055,Avenida Carrera 5 con Calle 102,4.443247,-75.173438
+981,243,Avenida Carrera 5 con Calle 102,4.443139,-75.173849
+982,61,Avenida Carrera 5 con Calle 43,4.434480,-75.211348
+983,70,Avenida Jordán con Calle 71,4.437968,-75.194407
+984,1058,Avenida Carrera 8 con Calle 114,4.446173,-75.165947
+985,150,Avenida Carrera 5 con Calle 27,4.440127,-75.224845
+986,1057,Avenida Carrera 5 con Transversal 5,4.444067,-75.170213
+987,31,Calle 36 con Carrera 7,4.440131,-75.217586
+988,401,Carrera 6 con Calle 26,4.441096,-75.225958
+991,522,Carrera 6 con Calle 16,4.443683,-75.235410
+992,408,Carrera 6 con Calle 20,4.442633,-75.232429
+993,405,Carrera 6 con Calle 22,4.442439,-75.230305
+994,403,Carrera 6 con Calle 23,4.442415,-75.228245
+995,400,Carrera 6 con Calle 25A,4.441590,-75.226361
+996,385,Carrera 6 con Calle 42,4.436172,-75.211635
+997,386,Carrera 6 con Calle 41,4.436661,-75.212382
+998,387,Carrera 6 con Calle 40A,4.436808,-75.212845
+999,388,Carrera 6 con Calle 39,4.438185,-75.215082
+1000,389,Carrera 6 con Calle 39,4.437821,-75.214693
+1001,390,Carrera 6 con Calle 37 Bis,4.439077,-75.216710
+1002,393,Carrera 6 con Calle 36,4.439651,-75.218375
+1003,395,Carrera 6 con Calle 31A,4.440289,-75.220622
+1004,396,Carrera 6 con Calle 30,4.440676,-75.222599
+1005,397,Carrera 6 con Calle 29,4.440583,-75.222830
+1006,398,Carrera 6 con Calle 28,4.440914,-75.224539
+1007,399,Carrera 6 con Calle 28,4.440814,-75.224570
+1008,382,Carrera 6 con Calle 33,4.440005,-75.218757
+1009,383,Carrera 6 con Calle 20,4.442512,-75.231488
+1010,391,Carrera 6 con Calle 38,4.438317,-75.215520
+1011,392,Carrera 6 con Calle 36,4.439451,-75.217592
+1012,394,Carrera 6 con Calle 31A,4.440416,-75.220564
+1013,120,Carrera 6 con Calle 18,4.443021,-75.233825
+1014,322,Carrera 4 con Calle 18,4.441313,-75.234617
+1015,127,Carrera 4 con Calle 4 Bis,4.448765,-75.246681
+1016,128,Carrera 4 con Calle 6,4.447420,-75.244780
+1017,129,Carrera 4 con Calle 9,4.446225,-75.242881
+1018,,Carrera 4 con Calle 10A,4.445187,-75.241210
+1019,130,Carrera 4 con Calle 12,4.444170,-75.239676
+1020,131,Carrera 4 con Calle 16,4.442594,-75.236982
+1021,132,Carrera 4 con Calle 17,4.441696,-75.235436
+1024,135,Carrera 4 con Calle 24,4.437889,-75.229950
+1025,1000,Carrera 4 con Calle 37 Bis,4.428402,-75.217898
+1026,72,Carrera 4 con Avenida Carrera 4,4.431547,-75.211264
+1027,73,Carrera 4 con Avenida Carrera 4,4.431417,-75.211244
+1028,75,Carrera 4 con Calle 42B,4.431041,-75.212553
+1029,76,Carrera 4 con Calle 42A,4.431028,-75.213269
+1030,77,Carrera 4 con Calle 42A,4.430803,-75.213558
+1031,78,Carrera 4 con Calle 42,4.430729,-75.214373
+1032,79,Carrera 4 con Calle 41,4.430381,-75.215044
+1033,80,Carrera 4 con Calle 40,4.430336,-75.215845
+1034,81,Carrera 4 con Calle 40,4.430181,-75.215875
+1035,82,Carrera 4A con Carrera 4,4.431357,-75.219828
+1036,83,Carrera 4 con Calle 35B,4.430087,-75.219499
+1037,84,Carrera 4 con Calle 34B,4.431781,-75.221280
+1038,86,Carrera 4 con Calle 34,4.432686,-75.222502
+1039,88,Carrera 4 con Calle 31,4.433983,-75.224342
+1040,90,Carrera 4 con Calle 29,4.434941,-75.225702
+1042,999,Carrera 4 con Calle 38A,4.430609,-75.217201
+1043,380,Carrera 4 con Calle 13,4.443675,-75.238860
+1044,524,Carrera 6A con Calle 11,4.446719,-75.239294
+1045,725,Avenida Guabinal con Calle 74,4.442347,-75.193997
+1046,712,Avenida Guabinal con Calle 70,4.442391,-75.196947
+1047,850,Avenida Guabinal con Transversal 8,4.442305,-75.225429
+1048,244,Avenida Guabinal con Calle 21,4.444600,-75.230282
+1049,260,Avenida Guabinal con Calle 40,4.441295,-75.211658
+1050,236,Avenida Guabinal con Calle 13,4.446925,-75.237293
+1051,237,Avenida Guabinal con Calle 16,4.446095,-75.235059
+1052,238,Avenida Guabinal con Calle 15,4.446246,-75.235064
+1053,239,Avenida Guabinal con Calle 18,4.445745,-75.233049
+1054,240,Avenida Guabinal con Calle 18,4.445889,-75.233095
+1055,241,Avenida Guabinal con Calle 22,4.444222,-75.229899
+1056,242,Avenida Guabinal con Calle 20,4.445250,-75.231238
+1057,245,Avenida Guabinal con Calle 24,4.443365,-75.227740
+1058,246,Avenida Guabinal con Calle 24,4.443553,-75.227520
+1059,247,Avenida Guabinal con Calle 24,4.443157,-75.226952
+1060,248,Avenida Guabinal con Carrera 9,4.442432,-75.223716
+1061,249,Avenida Guabinal con Calle 26A Bis,4.442453,-75.224641
+1062,250,Avenida Guabinal con Calle 30,4.442355,-75.221747
+1063,251,Avenida Guabinal con Calle 30,4.442415,-75.222243
+1064,252,Avenida Guabinal con Calle 31,4.442192,-75.220620
+1065,253,Avenida Guabinal con Calle 31B,4.442183,-75.220008
+1066,254,Avenida Guabinal con Calle 36,4.441631,-75.217420
+1067,255,Avenida Guabinal con Calle 33,4.441988,-75.218642
+1068,256,Avenida Guabinal con Calle 38,4.441107,-75.215261
+1069,257,Avenida Guabinal con Calle 37A,4.441293,-75.215461
+1070,258,Avenida Guabinal con Calle 39B,4.441332,-75.213192
+1071,259,Avenida Guabinal con Calle 39,4.441431,-75.213869
+1072,261,Avenida Guabinal con Calle 44,4.441456,-75.210729
+1073,262,Avenida Guabinal con Calle 46,4.441175,-75.209359
+1074,263,Avenida Guabinal con Calle 46,4.441356,-75.209277
+1075,264,Avenida Guabinal con Calle 44,4.441111,-75.207938
+1076,265,Avenida Guabinal con Calle 44,4.441295,-75.207832
+1077,266,Avenida Guabinal con Calle 53,4.441035,-75.205890
+1078,267,Avenida Guabinal con Calle 57,4.441367,-75.204849
+1079,268,Avenida Guabinal con Calle 62,4.441412,-75.203378
+1080,269,Avenida Guabinal con Calle 62,4.441634,-75.202908
+1081,270,Avenida Guabinal con Calle 65,4.441737,-75.201165
+1082,271,Avenida Guabinal con Calle 74,4.442109,-75.193456
+1083,272,Avenida Guabinal con Calle 66,4.441919,-75.199946
+1084,273,Avenida Guabinal con Calle 66,4.442066,-75.199984
+1085,274,Avenida Guabinal con Calle 72,4.442196,-75.195176
+1086,275,Avenida Guabinal con Calle 71,4.442347,-75.195354
+1087,276,Avenida Guabinal con Calle 77,4.441954,-75.191827
+1088,277,Avenida Guabinal con Calle 75,4.442249,-75.192621
+1089,278,Avenida Guabinal con Calle 81,4.441386,-75.189896
+1090,279,Avenida Guabinal con Calle 77,4.441782,-75.190368
+1091,280,Avenida Guabinal con Calle 82,4.440850,-75.188274
+1092,281,Avenida Guabinal con Calle 81,4.441354,-75.188779
+1093,282,Avenida Guabinal con Calle 82,4.440392,-75.187586
+1094,283,Avenida Guabinal con Calle 82,4.440861,-75.187738
+1095,45,Avenida Guabinal con Calle 19,4.445143,-75.231732
+1096,955,Avenida Guabinal con Calle 68,4.442288,-75.198490
+1097,956,Avenida Guabinal con Calle 67A,4.442092,-75.198816
+1098,985,Avenida Guabinal con Calle 24,4.443329,-75.226870
+1099,987,Carrera 8 con Calle 10A,4.447863,-75.240328
+1100,106,Avenida del Ferrocarril con Calle 24,4.436789,-75.230824
+1101,967,Avenida del Ferrocarril con Calle 21,4.437364,-75.233269
+1102,92,Avenida del Ferrocarril con Avenida Carrera 5,4.432743,-75.211806
+1103,964,Avenida del Ferrocarril con Calle 42,4.433350,-75.212034
+1104,94,Avenida del Ferrocarril con Calle 41,4.434207,-75.214180
+1105,93,Avenida del Ferrocarril con Calle 41,4.434651,-75.214534
+1106,96,Avenida del Ferrocarril con Calle 37A,4.434625,-75.216964
+1107,95,Avenida del Ferrocarril con Calle 39,4.434948,-75.216817
+1108,97,Avenida del Ferrocarril con Calle 36,4.435053,-75.218173
+1111,1127,Avenida del Ferrocarril con Calle 34,4.436038,-75.220784
+1112,99,Carrera 4F con Calle 31,4.436736,-75.222454
+1114,101,Avenida del Ferrocarril con Calle 28A,4.436803,-75.224537
+1115,102,Avenida del Ferrocarril con Calle 29,4.436551,-75.224513
+1116,103,Avenida del Ferrocarril con Calle 26,4.436973,-75.227563
+1118,105,Avenida del Ferrocarril con Calle 25,4.437016,-75.229507
+1119,107,Avenida del Ferrocarril con Calle 21,4.437507,-75.233060
+1120,163,Carrera 2 con Calle 17,4.439565,-75.237001
+1122,112,Carrera 2 con Calle 11,4.443143,-75.241787
+1123,113,Carrera 2 con Calle 12,4.442499,-75.240910
+1124,114,Carrera 2 con Calle 16,4.440685,-75.238577
+1125,115,Carrera 2 con Calle 17,4.440024,-75.237613
+1126,116,Carrera 2 con Calle 18A,4.438789,-75.235900
+1127,477,Carrera 2 con Calle 3,4.448013,-75.249185
+1128,478,Carrera 2 con Calle 3,4.448022,-75.249328
+1130,1133,Calle 60 - Barrio Varsovia,4.430091,-75.199471
+1131,755,Calle 60 - Barrio Varsovia,4.430120,-75.199649
+1132,375,Calle 60 con Carrera 1A,4.432423,-75.200097
+1133,378,Calle 60 con Carrera 2A,4.433963,-75.201573
+1134,377,Calle 60 con Carrera 4,4.434699,-75.201974
+1135,1132,Calle 60 con Avenida Carrera 5,4.436247,-75.202986
+1136,785,Calle 60 con Carrera 7,4.437856,-75.203378
+1137,1134,Calle 60 con Avenida Guabinal,4.441818,-75.204360
+1138,1135,Calle 60 con Carrera 10,4.442509,-75.204744
+1139,1136,Calle 60 con Carrera 12,4.444429,-75.205029
+1140,984,Calle 60 con Carrera 12,4.445490,-75.205729
+1141,376,Calle 60 con Carrera 1A,4.432026,-75.199989
+1142,798,Calle 69 con Carrera 7,4.438832,-75.197186
+1143,368,Calle 69 con Carrera 7,4.439364,-75.197154
+1144,797,Calle 69 con Carrera 8,4.440948,-75.197700
+1145,628,Calle 69 con Carrera 8,4.441298,-75.197660
+1146,796,Calle 69 con Avenida Guabinal,4.441961,-75.198010
+1147,795,Calle 69 con Carrera 10A,4.443549,-75.198378
+1148,629,Calle 69 con Carrera 10,4.443481,-75.198238
+1149,607,Calle 69 con Carrera 12,4.446057,-75.198476
+1150,1137,Calle 69 con Carrera 12,4.445954,-75.198656
+1151,1097,Calle 69 con Carrera 12,4.447070,-75.198250
+1152,381,Calle 69 con Carrera 12,4.447079,-75.198411
+1153,707,Calle 37 con Calle 38,4.435512,-75.217685
+1154,708,Calle 37 con Carrera 4H Bis,4.437199,-75.217556
+1155,709,Calle 37 con Carrera 6,4.438851,-75.217236
+1156,710,Calle 37 con Carrera 7,4.440688,-75.216559
+1157,711,Calle 37 con Carrera 7,4.440411,-75.216486
+1158,713,Calle 37 con Carrera 11,4.443421,-75.215418
+1159,714,Calle 37 con Carrera 10,4.442768,-75.215833
+1160,715,Calle 37 con Carrera 11A,4.444163,-75.215138
+1161,716,Calle 37 con Carrera 11A,4.444318,-75.215234
+1162,717,Calle 37 con Carrera 12A,4.445027,-75.214795
+1163,718,Calle 37 con Carrera 13,4.445527,-75.214723
+1176,440,Sector Caliqui,4.303573,-75.200098
+1177,414,Sector Caliqui,4.304932,-75.202318
+1178,413,Sector Caliqui,4.304942,-75.202434
+1179,365,Barrio Arenera,4.367293,-75.187685
+1180,348,Barrio Arenera,4.370099,-75.186814
+1181,346,Barrio Arenera,4.370235,-75.186854
+1182,342,Barrio El Totumo,4.380467,-75.183475
+1183,296,Barrio El Totumo,4.380870,-75.183521
+1184,59,Barrio El Totumo,4.384137,-75.183520
+1185,357,Barrio El Totumo,4.384639,-75.183624
+1188,683,"Vía Cañón del Combeima con Calle 7, Villa Restrepo",4.524838,-75.310520
+1189,597,"Vía Cañón del Combeima con Carrera 3, Pastales Viejo",4.510270,-75.300079
+1190,596,"Vía Cañón del Combeima con Carrera 1, Llanitos",4.492245,-75.288281
+1191,571,Vía Cañón del Combeima - Sector Chapetón,4.469978,-75.274800
+1192,534,Vía Cañón del Combeima - Sector Chapetón,4.466297,-75.273871
+1193,533,Vía Cañón del Combeima - Barrio Chapetón,4.459103,-75.267703
+1194,475,Vía Cañón del Combeima - Barrio Chapetón,4.458865,-75.267358
+1198,320,Vía Cañón del Combeima - Barrio Pastales Viejo,4.513066,-75.303886
+1199,447,Vía Cañón del Combeima - Barrio Chapeton,4.456416,-75.264822
+1200,448,Vía Cañón del Combeima - Barrio Chapeton,4.456456,-75.264656
+1206,,Carrera 7 con Calle 3,4.451540,-75.245651
+1207,,Calle 91 con Carrera 17D,4.451757,-75.187052
+1208,,Barrio La Paz,4.461697,-75.235458
+1209,,Carrera 42 Sur con Carrera 41A Sur,4.409621,-75.265458
+1210,,Carrera 22 Sur con Calle 160,4.387702,-75.136552
+1212,,Carrera 21 Sur con Calle 10,4.428669,-75.260649
+1213,,Calle 123 con Carrera 4F Sur,4.437028,-75.157502
+1214,,Calle 2 con Carrera 13,4.455723,-75.244304
+1215,,Calle 123 con Carrera 4F Sur,4.437015,-75.157640
+1217,,Barrio Perales Hato,4.436514,-75.157010
+1218,,Carrera 11 con Calle 3,4.453045,-75.245303
+1219,,Carrera 8I - Barrio El Salado,4.454470,-75.124784
+1220,,Calle 15 con Carrera 4,4.442985,-75.237550
+1221,,Calle 123 con Carrera 4F Sur,4.436276,-75.157579
+1223,,Calle 123 con Carrera 4F Sur,4.437027,-75.157295
+1225,,Carrera 8I - Barrio El Salado,4.454456,-75.124871
+1226,,Calle 10 con Carrera 21 Sur,4.428868,-75.260681
+1227,,Avenida Picaleña - Sector La Miel,4.372439,-75.115743
+1228,,Carrera 4 con Calle 6,4.447686,-75.245111
+1229,,Carrera 22 Sur - Sector Arboleda del Campestre,4.387716,-75.136414
+1230,,Carrera 8 Sur con Calle 17,4.434435,-75.242106
+1231,,Calle 68 con Carrera 25B,4.463071,-75.202681
+1232,,Calle 13 con Carrera 9D Sur,4.438281,-75.244392
+1233,,Barrio Ambirikaima,4.453235,-75.138657
+1234,,Calle 10 con Carrera 8,4.447978,-75.240870
+1235,,Barrio Ambirikaima,4.453215,-75.138806
+1236,,Carrera 11 con Calle 6,4.451231,-75.242450
+1239,,Calle 123 con Carrera 4F Sur,4.436571,-75.157556
+1240,,Carrera 1 con Calle 12,4.442034,-75.241867
+1241,,Peaje Gualanday,4.302279,-75.052306
+1242,,Carrera 5A Sur con Calle 23C,4.430041,-75.236948
+1243,,Sector Caliqui,4.303449,-75.199875
+1244,,Diagonal 21 con Carrera 23,4.459636,-75.224107
+1245,,Carrera 8I - Barrio El Salado,4.454485,-75.124804
+1246,,Avenida Carrera 5 con Calle 10,4.446077,-75.241416
+1247,,Calle 123 con Carrera 4F Sur,4.436578,-75.157611
+1248,,Calle 1B Oeste con Transversal 11B,4.455030,-75.247392
+1249,,Avenida Picaleña - Sector La Miel,4.372394,-75.115702
+1250,,Calle 15 con Carrera 2,4.441162,-75.239208
+1252,,Carrera 5A Sur con Calle 24A,4.429375,-75.236592
+1253,,Carrera 42 Sur con Carrera 41A Sur,4.409807,-75.265341
+1254,,Calle 95 con Carrera 21B,4.456490,-75.181855
+1256,,Avenida Carrera 5 con Calle 10,4.446100,-75.241411
+1258,,"Vía Cañón del Combeima con Calle 9, Villa Restrepo",4.525776,-75.310561
+1259,,Carrera 9 con Calle 153,4.453109,-75.138792
+1260,,Barrio La Paz,4.460894,-75.235427
+1262,,Carrera 3 con Calle 2 Oeste,4.452628,-75.249559
+1263,,Barrio El Salado,4.454426,-75.124833
+1264,,Sector Los Túneles,4.417126,-75.278887
+1265,,Carrera 8I - Barrio El Salado,4.454495,-75.124689
+1266,,Avenida Picaleña - Sector La Miel,4.373817,-75.116586
+1267,,Calle 3 con Carrera 7,4.451567,-75.245641
+1269,,Barrio La Paz,4.461705,-75.235436
+1270,,Carrera 17D con Calle 91,4.451798,-75.187047
+1271,,Carrera 22 Sur con Calle 160,4.387708,-75.136497
+1273,,Carrera 21 Sur con Calle 10,4.428706,-75.260660
+1275,,Carrera 13 con Calle 2,4.455705,-75.244341
+1278,,Calle 123 con Carrera 4F Sur,4.436879,-75.157626
+1279,,Calle 3 con Carrera 11,4.453026,-75.245350
+1280,,Barrio Perales Hato,4.436511,-75.157233
+1281,,Calle 15 con Carrera 4,4.442966,-75.237606
+1283,,Carrera 10 Sur con Calle 26,4.425675,-75.239329
+1286,,Calle 123 con Carrera 4F Sur,4.436949,-75.157373
+1289,,Calle 6 con Carrera 4,4.447713,-75.245182
+1290,,Avenida Picaleña - Sector La Miel,4.372474,-75.115760
+1292,,Carrera 21 Sur - Sector Arboleda del Campestre,4.387806,-75.136257
+1294,,Calle 68 con Carrera 25B,4.462893,-75.202608
+1295,,Carrera 8 con Calle 10,4.447954,-75.240804
+1296,,Carrera 9 con Calle 153,4.453085,-75.138789
+1297,,Carrera 11 con Calle 6,4.451241,-75.242454
+1300,,Calle 123 con Carrera 4F Sur,4.436834,-75.157386
+1309,,Transversal 11B con Calle 1A Oeste,4.455303,-75.247093
+1311,,Carrera 2 con Calle 15,4.441208,-75.239196
+1312,,Avenida Picaleña - Sector La Miel,4.372432,-75.115750
+1313,,Carrera 5A Sur con Calle 24A,4.429388,-75.236578
+1314,,Calle 123 con Carrera 4F Sur,4.436702,-75.157711
+1316,,Carrera 42 Sur con Carrera 41A Sur,4.409767,-75.265395
+1317,,Avenida Carrera 5 con Calle 10,4.446138,-75.241402
+1320,,Carrera 19 con Calle 115,4.453239,-75.166071
+1321,,Barrio La Paz,4.460930,-75.235357
+1324,,Calle 61C - Barrio El Triunfo,4.462589,-75.205398
+1325,,Sector Los Túneles,4.417133,-75.278858
+1327,,Avenida Picaleña - Sector Guacari,4.375724,-75.118309
+1328,,Carrera 8I - Barrio El Salado,4.454803,-75.124920
+CT-23,,La Florida,4.416969,-75.253951
