@@ -33,3 +33,7 @@ The older research notes describe workflows and scripts that are no longer in th
 - Add routes 4 and 39, the four feeder routes, and the extensions to Cay and Juntas.
 - Add the 2027 fares.
 - Ask TransMusical for the official stop list per route. A [request](requests/solicitud_inventario_paraderos_2026-11-19.md) is drafted but not sent.
+
+## Realtime research
+
+[Realtime discovery and static route-ID crosswalk](research/realtime.md) documents passenger-information sources, the university feed's ID compatibility with our release, and outstanding data-access requirements. No realtime feed is produced.
