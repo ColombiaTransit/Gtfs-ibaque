@@ -38,3 +38,5 @@ The maps of the 14 changed routes were matched to the university lines. Parts th
 ## How stops were added
 
 The university feed misses stops on many routes; route 22 outbound had 11 on 16 km. Known stops lie 2 to 17 m to the right of the line. Where a route had more than 700 m without a stop, known stops from other routes were added if they lie up to 18 m to the right of the line. Stops that are no longer on the line were removed. One stop, `CT-23` (La Florida), was created at the end of route 23.
+
+A loop that passes the same stop again serves that stop once. The second visit was removed on route 2 return (stop 924, after a 589 m loop) and on routes 21 and 50 return (stop 469, after a 290 m loop), 27 December 2026: OTP reported every expanded trip as a zero-distance hop. `test_no_stop_twice_in_a_row` keeps it that way.

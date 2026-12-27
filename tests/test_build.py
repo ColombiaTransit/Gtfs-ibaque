@@ -46,6 +46,13 @@ class FeedTests(unittest.TestCase):
             for (_, x), (_, y) in zip(self.patterns[pid], self.patterns[pid][1:]):
                 self.assertGreater(y, x, pid)
 
+    def test_no_stop_twice_in_a_row(self):
+        # A loop that passes the same stop again is served once: a hop from a stop to itself is a
+        # zero-distance hop for OTP (HopZeroDistance / HopSpeedSlow on every expanded trip).
+        for pid, stops in self.patterns.items():
+            for (a, _), (c, _) in zip(stops, stops[1:]):
+                self.assertNotEqual(a, c, pid)
+
     def test_directions_mirror_each_other(self):
         for r in self.t["routes"]:
             a, c = self.lines[r["route_id"] + "-0"], self.lines[r["route_id"] + "-1"]
